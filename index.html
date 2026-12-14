@@ -509,14 +509,30 @@ I hope you know how proud I am of you. Keep shining and chasing the things that 
     }, 900);
   }
 
-  /* Music */
+  /* Music: "Someday", trimmed to start at 1:05 (song.mp3).
+     Plays as soon as the browser allows it: right away if autoplay is permitted,
+     otherwise on her first tap anywhere (opening the envelope counts). */
   const btn = document.getElementById('music-btn');
-  const audio = new Audio("Married Life (from Up) - Michael Giacchino _ Cover by Jacob's Piano.mp3");
-  audio.loop = true; audio.volume = 0.6;
-  btn.onclick = () => {
-    if (audio.paused) { audio.play().then(() => { btn.classList.add('on'); btn.textContent = '♥'; }).catch(() => {}); }
-    else { audio.pause(); btn.classList.remove('on'); btn.textContent = '♪'; }
+  const audio = new Audio('song.mp3');
+  audio.loop = true; audio.volume = 0.6; audio.preload = 'auto';
+  let userPaused = false;
+  function showPlaying(on) { btn.classList.toggle('on', on); btn.textContent = on ? '♥' : '♪'; }
+  audio.addEventListener('play', () => showPlaying(true));
+  audio.addEventListener('pause', () => showPlaying(false));
+  window.playSong = function () {
+    if (userPaused || !audio.paused) return;
+    audio.play().catch(() => {});
   };
+  btn.onclick = e => {
+    e.stopPropagation();
+    if (audio.paused) { userPaused = false; audio.play().catch(() => {}); }
+    else { userPaused = true; audio.pause(); }
+  };
+  if (!document.body.classList.contains('editing')) {
+    playSong();
+    const kick = () => { playSong(); ['pointerdown', 'touchstart', 'keydown'].forEach(t => removeEventListener(t, kick, true)); };
+    ['pointerdown', 'touchstart', 'keydown'].forEach(t => addEventListener(t, kick, true));
+  }
 })();
 </script>
 
