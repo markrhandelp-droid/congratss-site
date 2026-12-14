@@ -82,34 +82,50 @@
       color: var(--wine); font: inherit;
     }
     .envelope {
-      width: 150px; height: 100px; position: relative;
-      background: var(--paper-deep); border-radius: 6px;
-      box-shadow: var(--shadow);
+      width: 160px; height: 106px; position: relative; margin-top: 56px;
+      perspective: 700px;
       transition: transform 0.4s ease;
     }
-    .envelope::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(to bottom right, transparent 49.5%, #e8d8c4 50%) left / 50% 100% no-repeat,
-                  linear-gradient(to bottom left, transparent 49.5%, #e8d8c4 50%) right / 50% 100% no-repeat;
-      border-radius: 6px;
+    .envelope > div { position: absolute; }
+    .env-back { inset: 0; background: #e6d4bd; border-radius: 6px; box-shadow: var(--shadow); }
+    .env-letter {
+      left: 10px; right: 10px; top: 8px; bottom: 8px; z-index: 1; border-radius: 3px;
+      background: #fffdf9 repeating-linear-gradient(to bottom, transparent 0 13px, rgba(201,112,125,0.18) 13px 14px);
+      background-origin: content-box; padding: 14px 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      display: flex; align-items: flex-start; justify-content: center;
+      color: var(--rose); font-size: 14px; line-height: 1;
+      transition: transform 0.7s cubic-bezier(.2,.8,.2,1) 0.45s;
     }
-    .envelope::after {
-      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 58%;
-      background: #efe1cf; clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-radius: 6px 6px 0 0;
+    .env-front {
+      inset: 0; z-index: 2; border-radius: 6px;
+      background:
+        linear-gradient(to top right, #f3e7d6 49.6%, transparent 50%) left bottom / 50% 100% no-repeat,
+        linear-gradient(to top left, #efe1cd 49.6%, transparent 50%) right bottom / 50% 100% no-repeat,
+        #ead9c2;
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+    }
+    .env-flap {
+      left: 0; right: 0; top: 0; height: 60%; z-index: 3;
+      background: linear-gradient(to bottom, #efe0cb, #e8d6be);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.55s ease, z-index 0s linear 0.28s;
     }
     .seal {
-      position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
-      width: 34px; height: 34px; border-radius: 50%; z-index: 2;
+      position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%);
+      width: 34px; height: 34px; border-radius: 50%; z-index: 4;
       background: radial-gradient(circle at 35% 35%, #b5475a, var(--wine));
       color: #fbe3e6; display: grid; place-items: center; font-size: 15px;
       box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .envelope-btn:hover .envelope { transform: translateY(-4px) rotate(-2deg); }
-    .envelope::after { transform-origin: top; transition: transform 0.6s ease; z-index: 1; }
-    .envelope-btn.opened .envelope::after { transform: rotateX(180deg); }
-    .envelope-btn.opened .seal { opacity: 0; transition: opacity 0.3s; }
-    .envelope-btn.opened .envelope { animation: none; }
+    .envelope-btn.opened .envelope { animation: none; transform: none; }
+    .envelope-btn.opened .seal { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+    .envelope-btn.opened .env-flap { transform: rotateX(180deg); z-index: 0; }
+    .envelope-btn.opened .env-letter { transform: translateY(-58%); }
+    .envelope-btn.opened .label { opacity: 0; transition: opacity 0.3s; }
 
     /* Sealed: only the opening screen shows until the envelope is opened */
     html.sealed, html.sealed body { overflow: hidden; height: 100%; overscroll-behavior: none; }
@@ -349,7 +365,7 @@ I hope you know how proud I am of you. Keep shining and chasing the things that 
     <h1 class="script" data-field="heroTitle" data-edit></h1>
     <p class="sub" data-field="heroSubtitle" data-edit></p>
     <button class="envelope-btn" id="open-letter" aria-label="Open the letter">
-      <div class="envelope bob"><div class="seal">♥</div></div>
+      <div class="envelope bob"><div class="env-back"></div><div class="env-letter">♥</div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♥</div></div>
       <span class="label">Open me</span>
     </button>
   </section>
@@ -483,7 +499,7 @@ I hope you know how proud I am of you. Keep shining and chasing the things that 
     setTimeout(() => {
       unseal();
       requestAnimationFrame(() => document.getElementById('letter').scrollIntoView({ behavior: 'smooth' }));
-    }, wasSealed ? 650 : 0);
+    }, wasSealed ? 1350 : 0);
   });
 
   /* Scroll reveal */
