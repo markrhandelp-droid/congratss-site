@@ -147,6 +147,17 @@
     .congrats h2 { font-size: clamp(2.8rem, 10vw, 4.4rem); color: var(--wine); line-height: 1.05; margin-bottom: 18px; }
     .congrats p { font-size: clamp(1.15rem, 3.4vw, 1.35rem); line-height: 1.7; color: var(--ink); white-space: pre-line; }
 
+    /* ── BOUQUET ── */
+    .bouquet { text-align: center; }
+    .bouquet h2 { font-size: clamp(2.6rem, 9vw, 4rem); color: var(--wine); line-height: 1.05; margin-bottom: 10px; }
+    .bouquet .note { font-style: italic; color: var(--ink-soft); font-size: clamp(1.1rem, 3.4vw, 1.3rem); max-width: 520px; margin: 0 auto 34px; }
+    .bouquet-frame {
+      max-width: 460px; margin: 0 auto; padding: 18px; border-radius: 20px;
+      background: #1a1a1a; box-shadow: var(--shadow);
+    }
+    .bouquet-frame img { width: 100%; height: auto; display: block; border-radius: 10px; animation: sway 6s ease-in-out infinite; transform-origin: 50% 100%; }
+    @keyframes sway { 50% { transform: rotate(1.2deg); } }
+
     /* ── GALLERY ── */
     .gallery-head { text-align: center; margin-bottom: 36px; }
     .gallery-head h2 { font-size: clamp(2.8rem, 10vw, 4.2rem); color: var(--wine); line-height: 1; }
@@ -238,7 +249,7 @@
     .edit-bar button.secondary { background: transparent; color: #fff4f2; }
 
     @media (prefers-reduced-motion: reduce) {
-      .petal, .bob, .music.on { animation: none !important; }
+      .petal, .bob, .music.on, .bouquet-frame img { animation: none !important; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
@@ -278,6 +289,9 @@ And always remember how proud I am of you.`,
 `Write your congratulations here. You worked so hard for this, and I'm so proud of everything you've achieved.
 
 Here's to you, and to every dream still ahead of you.`,
+
+    bouquetTitle: "Flowers for you",
+    bouquetNote: "This is the bouquet I'll be giving you. Pink lilies, a soft peony and baby's breath, picked with you in mind.",
 
     galleryTitle: "Moments with You",
     gallerySubtitle: "Every photo, a moment I'm grateful for."
@@ -324,6 +338,17 @@ Here's to you, and to every dream still ahead of you.`,
       <h2 class="script" data-field="congratsTitle" data-edit></h2>
       <p data-field="congratsMessage" data-edit data-multiline></p>
       <div class="heart-divider">♥</div>
+    </div>
+  </section>
+
+  <!-- BOUQUET (image: bouquet.jpg) -->
+  <section class="bouquet">
+    <div class="reveal">
+      <h2 class="script" data-field="bouquetTitle" data-edit></h2>
+      <p class="note" data-field="bouquetNote" data-edit></p>
+      <div class="bouquet-frame">
+        <img src="bouquet.jpg" alt="A bouquet of pink lilies, a pink peony and baby's breath wrapped in kraft paper with a pink ribbon" width="1210" height="1427" loading="lazy" />
+      </div>
     </div>
   </section>
 
