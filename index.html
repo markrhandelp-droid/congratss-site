@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>For You ♡</title>
+  <title>For You, Andrea ♡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" />
@@ -258,12 +258,13 @@
      ===================================================================== -->
 <script>
   window.LOVE_LETTER = {
+    herName: "Andrea",
     yourName: "Rhandel",
 
-    heroTitle: "For You",
+    heroTitle: "For You, Andrea",
     heroSubtitle: "A little letter, a big congratulations, and some of my favorite memories with you.",
 
-    greeting: "Dear you,",
+    greeting: "Dear Andrea,",
     letter:
 `Write your letter here. Tell her what she means to you, the moments you'll never forget, and the little things that make her so special.
 
@@ -272,7 +273,7 @@ This is your space to say everything, in your own words. Add as many paragraphs 
 And always remember how proud I am of you.`,
     closing: "Always cheering for you,",
 
-    congratsTitle: "Congratulations!",
+    congratsTitle: "Congratulations, Andrea!",
     congratsMessage:
 `Write your congratulations here. You worked so hard for this, and I'm so proud of everything you've achieved.
 
@@ -295,7 +296,7 @@ Here's to you, and to every dream still ahead of you.`,
 <main>
   <!-- HERO -->
   <section class="hero">
-    <p class="eyebrow">A letter for you</p>
+    <p class="eyebrow">A letter for <span data-field="herName">Andrea</span></p>
     <h1 class="script" data-field="heroTitle" data-edit></h1>
     <p class="sub" data-field="heroSubtitle" data-edit></p>
     <button class="envelope-btn" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})" aria-label="Open the letter">
