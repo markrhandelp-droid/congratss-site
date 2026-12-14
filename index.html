@@ -60,9 +60,11 @@
       text-align: center; padding-top: 60px;
     }
     .eyebrow {
-      font-size: 0.82rem; letter-spacing: 0.32em; text-transform: uppercase;
-      color: var(--rose); margin-bottom: 18px;
+      position: relative; z-index: 1;
+      font-size: 1.1rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--wine); margin-bottom: 18px;
     }
+    .hero > * { position: relative; z-index: 1; }
     .hero h1 {
       font-size: clamp(3.4rem, 12vw, 7rem); color: var(--wine);
       line-height: 1; margin-bottom: 14px;
@@ -320,7 +322,8 @@
     /* ── PHONES ── */
     @media (max-width: 600px) {
       section { padding: 64px 16px; }
-      .hero { padding-top: calc(40px + env(safe-area-inset-top, 0px)); }
+      .hero { justify-content: flex-start; padding-top: calc(clamp(32px, 22vh - 70px, 110px) + env(safe-area-inset-top, 0px)); }
+      .eyebrow { font-size: 1rem; letter-spacing: 0.14em; }
       .letter { --line: 1.95rem; padding: 34px 20px 34px 30px; }
       .letter::before { left: 14px; }
       .letter .body p { font-size: 1.1rem; }
