@@ -114,8 +114,8 @@
     .letter-wrap { max-width: 720px; margin: 0 auto; }
     .letter {
       position: relative;
+      --line: 2.3rem;
       background: #fffdf9;
-      background-image: repeating-linear-gradient(to bottom, transparent 0 37px, rgba(201,112,125,0.10) 37px 38px);
       border-radius: 4px;
       padding: clamp(36px, 7vw, 72px) clamp(26px, 7vw, 72px);
       box-shadow: var(--shadow);
@@ -125,10 +125,16 @@
       width: 1px; background: rgba(201,112,125,0.25);
     }
     .letter .greeting { font-size: clamp(2.2rem, 7vw, 3rem); color: var(--wine); margin-bottom: 18px; }
+    /* Ruled lines follow the text, so they stay aligned however long the letter gets */
+    .letter .body {
+      background-image: repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), rgba(201,112,125,0.16) calc(var(--line) - 1px) var(--line));
+      overflow-wrap: anywhere;
+    }
     .letter .body p {
-      font-size: clamp(1.15rem, 3.4vw, 1.35rem); line-height: 1.75; margin-bottom: 1.1em;
+      font-size: clamp(1.15rem, 3.4vw, 1.35rem); line-height: var(--line); margin: 0 0 var(--line);
       white-space: pre-line;
     }
+    .letter .body p:last-child { margin-bottom: 0; }
     .letter .closing { margin-top: 30px; text-align: right; font-style: italic; font-size: 1.2rem; color: var(--ink-soft); }
     .letter .signature { text-align: right; font-size: clamp(2.2rem, 7vw, 3rem); color: var(--wine); line-height: 1.1; }
 
@@ -250,9 +256,10 @@
     @media (max-width: 600px) {
       section { padding: 64px 16px; }
       .hero { padding-top: calc(40px + env(safe-area-inset-top, 0px)); }
-      .letter { padding: 34px 22px 34px 30px; background-image: repeating-linear-gradient(to bottom, transparent 0 33px, rgba(201,112,125,0.10) 33px 34px); }
+      .letter { --line: 1.95rem; padding: 34px 20px 34px 30px; }
       .letter::before { left: 14px; }
-      .letter .body p { font-size: 1.12rem; line-height: 1.65; }
+      .letter .body p { font-size: 1.1rem; }
+      .letter .greeting { font-size: 2.1rem; margin-bottom: 12px; }
       .congrats-card { padding: 40px 20px; }
       .bouquet-frame { max-width: 320px; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
