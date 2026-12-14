@@ -2,2764 +2,657 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <title>Congratulations, Graduate 🎓</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&display=swap" rel="stylesheet"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For You, Febe ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --navy: #0d1b2a; --midnight: #0a1220; --gold: #c9a84c;
-      --gold-light: #e8c97a; --gold-pale: #f5e6b8; --blush: #f2c4c4;
-      --cream: #fdf6ec; --rose: #d4828a; --rose-dark: #b86d75;
-      --tab-h: 64px; --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --paper: #fbf5ec;
+      --paper-deep: #f3e8d8;
+      --ink: #3b2a2a;
+      --ink-soft: #7a6461;
+      --wine: #8c2f3f;
+      --rose: #c9707d;
+      --blush: #f4d7d3;
+      --gold: #b8955a;
+      --shadow: 0 18px 50px rgba(92, 40, 48, 0.14);
     }
     html { scroll-behavior: smooth; }
-    body { background: var(--midnight); color: var(--cream); font-family: 'Cormorant Garamond', serif; min-height: 100vh; overflow-x: hidden; cursor: none; }
-
-    /* SCROLL PROGRESS */
-    #progress-bar { position: fixed; top: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--gold), var(--rose), var(--gold-light)); z-index: 1001; width: 0%; transition: width 0.08s linear; box-shadow: 0 0 8px rgba(201,168,76,0.6); }
-
-    /* CUSTOM CURSOR */
-    #cursor { position: fixed; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); mix-blend-mode: screen; opacity: 0.9; transition: transform 0.1s, opacity 0.2s; }
-
-    /* CANVASES */
-    #stars-canvas   { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-    #confetti-canvas { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
-    #sparkle-canvas  { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
-
-    /* AMBIENT */
-    .ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(201,168,76,0.07) 0%, transparent 70%),
-                  radial-gradient(ellipse 45% 45% at 85% 85%, rgba(212,130,138,0.07) 0%, transparent 60%),
-                  radial-gradient(ellipse 40% 40% at 15% 70%, rgba(201,168,76,0.04) 0%, transparent 55%); }
-
-    /* FLOATING CONTROLS */
-    .float-controls { position: fixed; top: 14px; right: 14px; display: flex; gap: 8px; z-index: 400; }
-    .float-btn { width: 40px; height: 40px; border-radius: 50%; background: rgba(10,18,32,0.85); border: 1px solid rgba(201,168,76,0.3); color: var(--gold); font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(12px); transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s; position: relative; }
-    .float-btn:hover { border-color: var(--gold); transform: scale(1.08); box-shadow: 0 0 14px rgba(201,168,76,0.3); }
-    .float-btn.active { border-color: var(--gold); animation: subtlePulse 2.5s ease-in-out infinite; }
-    @keyframes subtlePulse { 0%,100% { box-shadow: 0 0 8px rgba(201,168,76,0.2); } 50% { box-shadow: 0 0 22px rgba(201,168,76,0.5); } }
-    .float-btn .tip { position: absolute; bottom: -28px; left: 50%; transform: translateX(-50%); background: rgba(10,18,32,0.9); border: 1px solid rgba(201,168,76,0.2); color: var(--gold-light); font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; white-space: nowrap; padding: 3px 8px; border-radius: 2px; display: none; pointer-events: none; }
-    .float-btn:hover .tip { display: block; }
-    .music-icon { display: inline-block; transition: transform 0.3s; }
-    .float-btn.active .music-icon { animation: noteBounce 0.5s ease-in-out infinite alternate; }
-    @keyframes noteBounce { from { transform: scale(1) rotate(0deg); } to { transform: scale(1.3) rotate(10deg); } }
-
-    /* TAB NAV */
-    .tab-nav { position: fixed; bottom: 0; left: 0; right: 0; height: calc(var(--tab-h) + var(--safe-bottom)); background: rgba(8,14,26,0.95); backdrop-filter: blur(24px) saturate(180%); border-top: 1px solid rgba(201,168,76,0.18); display: flex; align-items: stretch; z-index: 300; padding-bottom: var(--safe-bottom); }
-    .tab-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; border: none; background: transparent; color: rgba(253,246,236,0.38); font-family: 'Cormorant Garamond', serif; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; transition: color 0.3s; position: relative; padding: 0 8px; }
-    .tab-btn .tab-icon { font-size: 1.3rem; line-height: 1; transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), filter 0.3s; }
-    .tab-btn::before { content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform: scaleX(0); transition: transform 0.4s cubic-bezier(.16,1,.3,1); }
-    .tab-btn.active { color: var(--gold-light); }
-    .tab-btn.active .tab-icon { transform: translateY(-3px) scale(1.15); filter: drop-shadow(0 0 6px rgba(201,168,76,0.5)); }
-    .tab-btn.active::before { transform: scaleX(1); }
-
-    /* PAGES */
-    .page { display: none; min-height: 100vh; padding-bottom: calc(var(--tab-h) + var(--safe-bottom) + 24px); }
-    .page.active { display: block; }
-
-    /* HERO */
-    .hero { position: relative; z-index: 2; min-height: calc(100svh - var(--tab-h)); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 52px 20px 32px; text-align: center; }
-    .arch-frame { position: relative; border: 1px solid rgba(201,168,76,0.28); border-radius: 52% 52% 0 0 / 22% 22% 0 0; padding: 28px 52px 52px; max-width: 640px; width: 100%; margin: 0 auto; background: rgba(13,27,42,0.5); backdrop-filter: blur(14px); box-shadow: 0 0 80px rgba(201,168,76,0.06), inset 0 0 60px rgba(13,27,42,0.5); animation: archIn 1.2s cubic-bezier(.16,1,.3,1) both; }
-    @keyframes archIn { from { opacity: 0; transform: translateY(40px) scale(0.97); } to { opacity: 1; transform: none; } }
-    .arch-frame::before { content: ''; position: absolute; top: -1px; left: 15%; right: 15%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-    .corner { position: absolute; width: 22px; height: 22px; border-color: rgba(201,168,76,0.45); border-style: solid; }
-    .corner-tl { top: 14px; left: 14px; border-width: 1px 0 0 1px; } .corner-tr { top: 14px; right: 14px; border-width: 1px 1px 0 0; }
-    .corner-bl { bottom: 18px; left: 14px; border-width: 0 0 1px 1px; } .corner-br { bottom: 18px; right: 14px; border-width: 0 1px 1px 0; }
-    .top-ornament { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-    .top-ornament span { color: var(--gold); font-size: 0.85rem; opacity: 0.8; }
-    .top-ornament::before { content: ''; display: block; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
-    .top-ornament::after  { content: ''; display: block; width: 28px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
-    .gold-line { width: 64px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 14px auto; }
-    .gold-line.wide { width: 120px; }
-
-    /* PHOTO FRAME */
-    .photo-frame { width: 88px; height: 88px; border-radius: 50%; border: 2px solid rgba(201,168,76,0.45); margin: 0 auto 14px; cursor: pointer; position: relative; overflow: hidden; background: rgba(13,27,42,0.7); display: flex; align-items: center; justify-content: center; transition: border-color 0.3s, box-shadow 0.3s; box-shadow: 0 0 24px rgba(201,168,76,0.1); animation: fadeUp 1s 0.2s cubic-bezier(.16,1,.3,1) both; }
-    .photo-frame:hover { border-color: var(--gold); box-shadow: 0 0 32px rgba(201,168,76,0.28); }
-    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: none; }
-    .photo-frame img.loaded { display: block; }
-    .photo-placeholder { text-align: center; color: rgba(201,168,76,0.55); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0 8px; }
-    .photo-placeholder .ph-icon { font-size: 1.4rem; display: block; margin-bottom: 2px; }
-    #photo-input { display: none; }
-
-    .eyebrow { font-size: 0.8rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); opacity: 0; animation: fadeUp 0.9s 0.4s cubic-bezier(.16,1,.3,1) forwards; }
-    .cap-emoji { font-size: 2.8rem; display: block; margin: 8px 0; opacity: 0; animation: capDrop 1s 0.6s cubic-bezier(.34,1.56,.64,1) forwards; }
-    @keyframes capDrop { from { opacity: 0; transform: translateY(-30px) rotate(-15deg); } to { opacity: 1; transform: none; } }
-    .title-main { font-family: 'Great Vibes', cursive; font-size: clamp(2.6rem,7.5vw,5rem); color: var(--gold-light); line-height: 1.1; text-shadow: 0 0 50px rgba(201,168,76,0.4), 0 2px 4px rgba(0,0,0,0.4); opacity: 0; animation: fadeUp 1s 0.8s cubic-bezier(.16,1,.3,1) forwards; }
-    .title-sub { font-family: 'Playfair Display', serif; font-size: clamp(1.1rem,3.2vw,1.7rem); font-weight: 400; font-style: italic; color: var(--cream); margin-top: 4px; opacity: 0; animation: fadeUp 1s 1s cubic-bezier(.16,1,.3,1) forwards; }
-    .name-plate { margin: 18px 0 6px; opacity: 0; animation: fadeUp 1s 1.2s cubic-bezier(.16,1,.3,1) forwards; }
-    .name-label { font-size: 0.76rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); opacity: 0.85; }
-    .name-value { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem,5vw,2.5rem); font-weight: 700; color: var(--cream); cursor: pointer; transition: color 0.3s; }
-    .name-value:hover { color: var(--gold-pale); }
-    .message { font-size: clamp(1.08rem,3.2vw,1.2rem); line-height: 2; color: rgba(253,246,236,0.92); font-weight: 400; font-style: italic; max-width: 460px; margin: 0 auto; opacity: 0; animation: fadeUp 1s 1.4s cubic-bezier(.16,1,.3,1) forwards; min-height: 5em; }
-    .tw-cursor { animation: blink 0.7s infinite; }
-    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
-    .signature-wrap { margin-top: 24px; opacity: 0; animation: fadeUp 1s 1.6s cubic-bezier(.16,1,.3,1) forwards; }
-    .signature-line { font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--rose); text-shadow: 0 0 20px rgba(212,130,138,0.4); }
-    .signature-note { font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(253,246,236,0.55); margin-top: 2px; }
-
-    /* CARDS */
-    .cards-section { position: relative; z-index: 2; padding: 44px 20px 24px; max-width: 860px; margin: 0 auto; }
-    .section-label { text-align: center; font-size: 0.78rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); opacity: 0.85; margin-bottom: 30px; }
-    .cards-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-    .card { background: rgba(13,27,42,0.55); border: 1px solid rgba(201,168,76,0.14); border-radius: 3px; padding: 28px 20px; text-align: center; backdrop-filter: blur(8px); transition: transform 0.4s cubic-bezier(.16,1,.3,1), box-shadow 0.4s, border-color 0.4s; opacity: 0; transform: translateY(20px); }
-    .card.visible { animation: fadeUp 0.8s cubic-bezier(.16,1,.3,1) forwards; }
-    .card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 20px rgba(201,168,76,0.08); border-color: rgba(201,168,76,0.3); }
-    .card-icon { font-size: 1.9rem; margin-bottom: 10px; }
-    .card-title { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; color: var(--gold-light); margin-bottom: 8px; }
-    .card-text { font-size: 0.98rem; line-height: 1.8; color: rgba(253,246,236,0.82); font-style: italic; }
-
-    /* REACTIONS */
-    .reactions-wrap { position: relative; z-index: 2; text-align: center; padding: 4px 20px 18px; }
-    .reactions-label { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(253,246,236,0.28); margin-bottom: 14px; }
-    .reactions-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .reaction-btn { display: flex; flex-direction: column; align-items: center; gap: 5px; background: rgba(13,27,42,0.5); border: 1px solid rgba(201,168,76,0.13); border-radius: 40px; padding: 9px 14px; cursor: pointer; transition: border-color 0.3s, background 0.3s, transform 0.15s; min-width: 56px; user-select: none; }
-    .reaction-btn:hover { border-color: rgba(201,168,76,0.36); background: rgba(201,168,76,0.05); }
-    .reaction-btn:active { transform: scale(1.22); }
-    .reaction-btn.reacted { border-color: rgba(201,168,76,0.5); background: rgba(201,168,76,0.09); }
-    .reaction-emoji { font-size: 1.35rem; line-height: 1; }
-    .reaction-count { font-size: 0.7rem; color: rgba(253,246,236,0.5); font-family: 'Cormorant Garamond', serif; }
-    .float-reaction { position: fixed; pointer-events: none; z-index: 60; font-size: 2rem; animation: floatReact 1.4s cubic-bezier(.16,1,.3,1) forwards; }
-    @keyframes floatReact { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-130px) scale(1.6); } }
-
-    /* BURST */
-    .burst-wrap { text-align: center; padding: 16px 20px 8px; position: relative; z-index: 2; }
-    .burst-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold-light); font-family: 'Cormorant Garamond', serif; font-size: 0.92rem; letter-spacing: 0.25em; text-transform: uppercase; padding: 14px 40px; border-radius: 2px; cursor: pointer; position: relative; overflow: hidden; transition: color 0.3s; }
-    .burst-btn::after { content: ''; position: absolute; inset: 0; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(.16,1,.3,1); z-index: -1; }
-    .burst-btn:hover::after { transform: scaleX(1); }
-    .burst-btn:hover { color: var(--midnight); }
-
-    /* TAP HEARTS */
-    .tap-heart { position: fixed; pointer-events: none; z-index: 55; animation: heartUp 1.1s ease-out forwards; }
-    @keyframes heartUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-90px) scale(0.4); } }
-
-    /* THANK YOU PAGE */
-    .thankyou-page { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; padding: 48px 20px 32px; }
-    .ty-header { text-align: center; margin-bottom: 32px; animation: fadeUp 0.8s 0.1s cubic-bezier(.16,1,.3,1) both; }
-    .ty-eyebrow { font-size: 0.7rem; letter-spacing: 0.38em; text-transform: uppercase; color: var(--rose); opacity: 0.85; margin-bottom: 10px; }
-    .ty-title { font-family: 'Great Vibes', cursive; font-size: clamp(2.2rem,7vw,3.8rem); color: var(--rose); text-shadow: 0 0 40px rgba(212,130,138,0.35); line-height: 1.15; }
-    .ty-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(0.95rem,2.8vw,1.15rem); color: rgba(253,246,236,0.55); margin-top: 6px; }
-    .ty-card { background: rgba(13,27,42,0.55); border: 1px solid rgba(212,130,138,0.2); border-radius: 4px; padding: 32px 28px; backdrop-filter: blur(12px); box-shadow: 0 0 60px rgba(212,130,138,0.04); animation: fadeUp 0.8s 0.2s cubic-bezier(.16,1,.3,1) both; }
-    .ty-field-label { display: block; font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--rose); opacity: 0.75; margin-bottom: 10px; }
-    .ty-textarea { width: 100%; min-height: 178px; background: rgba(255,255,255,0.04); border: 1px solid rgba(212,130,138,0.22); border-radius: 3px; color: var(--cream); font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; line-height: 1.8; padding: 14px 16px; outline: none; resize: none; overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s; -webkit-appearance: none; }
-    .ty-textarea::placeholder { color: rgba(253,246,236,0.26); font-style: italic; }
-    .ty-textarea:focus { border-color: rgba(212,130,138,0.55); box-shadow: 0 0 0 3px rgba(212,130,138,0.07); }
-    .ty-from-row { display: flex; gap: 14px; margin-top: 14px; }
-    .ty-input-wrap { flex: 1; }
-    .ty-input { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(212,130,138,0.18); border-radius: 3px; color: var(--cream); font-family: 'Playfair Display', serif; font-size: 1rem; padding: 10px 13px; outline: none; -webkit-appearance: none; transition: border-color 0.3s; }
-    .ty-input::placeholder { color: rgba(253,246,236,0.26); font-style: italic; }
-    .ty-input:focus { border-color: rgba(212,130,138,0.5); }
-    .ty-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-    .ty-btn { flex: 1; border-radius: 3px; font-family: 'Cormorant Garamond', serif; font-size: 0.88rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 13px 14px; cursor: pointer; transition: opacity 0.3s, box-shadow 0.3s, border-color 0.3s, background 0.3s; min-width: 100px; }
-    .ty-btn-save { background: linear-gradient(135deg, var(--rose-dark), var(--rose)); border: none; color: #fff; font-weight: 600; }
-    .ty-btn-save:hover { opacity: 0.88; box-shadow: 0 8px 20px rgba(212,130,138,0.28); }
-    .ty-btn-download { background: transparent; border: 1px solid rgba(232,201,122,0.3); color: var(--gold-light); }
-    .ty-btn-download:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); }
-    .ty-btn-clear { background: transparent; border: 1px solid rgba(253,246,236,0.14); color: rgba(253,246,236,0.38); }
-    .ty-btn-clear:hover { border-color: rgba(253,246,236,0.3); color: rgba(253,246,236,0.6); }
-
-    /* ══════════════════════════════════════════════
-       ADVANCED ENVELOPE SYSTEM
-    ══════════════════════════════════════════════ */
-    .envelope-scene {
-      display: none; text-align: center; margin: 20px 0 6px;
-      perspective: 1200px;
-      padding-top: 130px;   /* room for card to rise above envelope */
-      padding-bottom: 0;
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at top, #fdeeee 0%, transparent 60%),
+        radial-gradient(ellipse at bottom, #f6e6dc 0%, transparent 60%),
+        var(--paper);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    .envelope-scene.show { display: block; }
+    .script { font-family: 'Pinyon Script', cursive; font-weight: 400; }
 
-    /* Outer wrapper for 3D transforms */
-    .envelope-3d-wrapper {
-      display: inline-block;
-      position: relative;
-      /* NO preserve-3d here — causes stacking context issues with overflow */
-      cursor: pointer;
-      transition: filter 0.4s;
+    /* Falling petals */
+    #petals { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .petal {
+      position: absolute; top: -40px;
+      width: 14px; height: 12px;
+      background: radial-gradient(circle at 30% 30%, #f7c9cf, var(--rose));
+      border-radius: 70% 0 70% 0;
+      opacity: 0.55;
+      animation: fall linear forwards;
     }
-    .envelope-3d-wrapper:hover:not(.is-opening):not(.is-done) {
-      filter: drop-shadow(0 0 22px rgba(212,130,138,0.45));
+    @keyframes fall {
+      0%   { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(var(--drift), 110vh) rotate(540deg); }
     }
 
-    /* The envelope box — the outer container, no overflow clipping */
-    .envelope-box {
-      width: min(320px, 92vw);
-      height: 190px;
-      position: relative;
-      /* overflow visible so flap and rising letter aren't clipped */
-      overflow: visible;
-      transform-origin: center center;
-      transition: transform 0.6s cubic-bezier(.16,1,.3,1);
-    }
-    .envelope-3d-wrapper:hover:not(.is-opening):not(.is-done) .envelope-box {
-      transform: translateY(-6px) scale(1.015);
-    }
+    main { position: relative; z-index: 1; }
+    section { padding: 96px 22px; }
 
-    /* Envelope body — the visible rectangle, clips only its own bg/folds */
-    .env-body {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(160deg, rgba(28,48,72,0.97) 0%, rgba(18,30,50,0.97) 100%);
-      border: 1px solid rgba(212,130,138,0.45);
-      border-radius: 4px;
-      /* overflow hidden only on the body rect, not the whole envelope-box */
-      overflow: hidden;
-      box-shadow:
-        0 4px 30px rgba(0,0,0,0.5),
-        inset 0 1px 0 rgba(255,255,255,0.04),
-        0 0 0 1px rgba(212,130,138,0.08);
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding-top: 60px;
     }
+    .eyebrow {
+      font-size: 0.82rem; letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(3.4rem, 12vw, 7rem); color: var(--wine);
+      line-height: 1; margin-bottom: 14px;
+    }
+    .hero p.sub {
+      font-size: clamp(1.1rem, 3.6vw, 1.4rem); font-style: italic; color: var(--ink-soft);
+      max-width: 520px;
+    }
+    .heart-divider { display: flex; align-items: center; gap: 14px; justify-content: center; margin: 30px 0; color: var(--rose); }
+    .heart-divider::before, .heart-divider::after { content: ''; width: 70px; height: 1px; background: linear-gradient(90deg, transparent, var(--rose)); }
+    .heart-divider::after { transform: scaleX(-1); }
 
-    /* Wax seal — on the envelope-box (not env-body) so it's not clipped */
-    .env-seal {
-      position: absolute;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 44px;
-      height: 44px;
-      z-index: 15;
-      transition: transform 0.5s cubic-bezier(.34,1.56,.64,1), opacity 0.4s;
+    /* Envelope */
+    .envelope-btn {
+      margin-top: 28px; background: none; border: none; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      color: var(--wine); font: inherit;
     }
-    .env-seal-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #d4828a, #8b3a42);
-      border: 1px solid rgba(212,130,138,0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      box-shadow: 0 2px 12px rgba(212,130,138,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
-      animation: sealPulse 3s ease-in-out infinite;
+    .envelope {
+      width: 150px; height: 100px; position: relative;
+      background: var(--paper-deep); border-radius: 6px;
+      box-shadow: var(--shadow);
+      transition: transform 0.4s ease;
     }
-    @keyframes sealPulse {
-      0%,100% { box-shadow: 0 2px 12px rgba(212,130,138,0.4), inset 0 1px 0 rgba(255,255,255,0.15); }
-      50% { box-shadow: 0 2px 22px rgba(212,130,138,0.65), inset 0 1px 0 rgba(255,255,255,0.15); }
-    }
-
-    /* Bottom V-fold — inside env-body (clipped rectangle) */
-    .env-bottom-fold {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 96px;
-      background: linear-gradient(180deg, rgba(22,36,56,0.5) 0%, rgba(12,22,38,0.9) 100%);
-      clip-path: polygon(0 100%, 50% 0, 100% 100%);
-    }
-
-    /* Side folds — inside env-body */
-    .env-side-left {
-      position: absolute;
-      left: 0; top: 0; bottom: 0; width: 50%;
-      background: rgba(20,33,52,0.4);
-      clip-path: polygon(0 0, 100% 50%, 0 100%);
-    }
-    .env-side-right {
-      position: absolute;
-      right: 0; top: 0; bottom: 0; width: 50%;
-      background: rgba(16,28,46,0.4);
-      clip-path: polygon(100% 0, 0 50%, 100% 100%);
-    }
-
-    /* Gold decorative lines — inside env-body */
-    .env-deco-line {
-      position: absolute;
-      left: 14px; right: 14px; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
-    }
-    .env-deco-line.top { top: 28px; }
-    .env-deco-line.bottom { bottom: 28px; }
-    .env-deco-corner {
-      position: absolute;
-      width: 12px; height: 12px;
-      border-color: rgba(201,168,76,0.35);
-      border-style: solid;
-    }
-    .env-deco-corner.tl { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
-    .env-deco-corner.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; }
-    .env-deco-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 1px 1px; }
-    .env-deco-corner.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
-
-    /* STAMP — inside env-body (clipped), upper right corner */
-    .env-stamp {
-      position: absolute;
-      top: 14px; right: 14px;
-      width: 30px; height: 36px;
-      border: 1px solid rgba(201,168,76,0.4);
-      background: rgba(13,27,42,0.8);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.95rem;
-      z-index: 6;
-      box-shadow: inset 0 0 0 2px rgba(201,168,76,0.12);
-    }
-    .env-stamp::after {
-      content: '';
-      position: absolute;
-      inset: -3px;
-      border: 1px dashed rgba(201,168,76,0.2);
-    }
-
-    /* ADDRESS — inside env-body, lower-left */
-    .env-address {
-      position: absolute;
-      left: 18px;
-      bottom: 28px;
-      text-align: left; z-index: 5;
-    }
-    .env-address-to {
-      font-size: 0.5rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(253,246,236,0.35);
-      margin-bottom: 2px;
-    }
-    .env-address-name {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.2rem;
-      color: var(--rose);
-      opacity: 0.8;
-      text-shadow: 0 0 12px rgba(212,130,138,0.3);
-    }
-
-    /* FLAP — on envelope-box (outside overflow:hidden body), so it can rotate freely */
-    .env-flap {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 100px;
-      z-index: 20;
-      transform-origin: top center;
-      transition: transform 1.1s cubic-bezier(.16,1,.3,1);
-    }
-    .env-flap-face {
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      background: linear-gradient(170deg, rgba(32,52,80,0.98) 0%, rgba(22,38,60,0.98) 100%);
-    }
-    .env-flap-edge {
-      /* The visible crease line at the base of the flap */
-      position: absolute;
-      left: 0; right: 0;
-      bottom: 0; height: 1px;
-      background: linear-gradient(90deg, transparent 10%, rgba(212,130,138,0.4) 50%, transparent 90%);
-    }
-    .env-flap-fold {
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      background: linear-gradient(160deg, transparent 40%, rgba(212,130,138,0.06) 100%);
-    }
-    .env-flap.open { transform: rotateX(-180deg); }
-
-    /* Shadow below flap when closed */
-    .env-flap-shadow {
-      position: absolute;
-      top: 98px; left: 0; right: 0; height: 10px;
-      background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, transparent 100%);
-      z-index: 18;
-      opacity: 1;
-      transition: opacity 0.4s;
-      pointer-events: none;
-    }
-    .env-flap.open + .env-flap-shadow { opacity: 0; }
-
-    /* LETTER — hidden entirely; full message shows below the envelope instead */
-    /* ── RISING LETTER CARD ─────────────────────────────────────────────
-       Starts tucked inside the envelope (bottom: 0, clipped by env-box
-       overflow:hidden on env-body). When .reveal is added it rises above
-       the envelope opening and then transitions to the final resting spot
-       below via a two-phase CSS animation.
-    ──────────────────────────────────────────────────────────────────── */
-    .env-letter {
-      position: absolute;
-      left: 8%; right: 8%;
-      /* Completely hidden inside the envelope body */
-      bottom: 0;
-      height: 160px;
-      background: linear-gradient(160deg, #0f2035 0%, #0a1828 100%);
-      border: 1px solid rgba(212,130,138,0.5);
-      border-radius: 3px;
-      padding: 16px 18px 14px;
-      z-index: 9;
-      /* Start invisible, below envelope bottom */
-      opacity: 0;
-      transform: translateY(40px);
-      /* No transition yet — JS controls phases */
-      transition: none;
-      overflow: hidden;
-      box-shadow: 0 -4px 20px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-    }
-    .env-letter::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 12%; right: 12%; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--rose), transparent);
-    }
-
-    /* Phase A — card rises up out of the envelope opening */
-    .env-letter.rising {
-      opacity: 1;
-      transform: translateY(-115px);
-      transition: transform 0.85s cubic-bezier(.16,1,.3,1), opacity 0.4s ease;
-    }
-
-    /* Phase B — card has risen, now it travels down to rest below envelope */
-    .env-letter.settling {
-      /* settles to just below the envelope box (190px height + small gap) */
-      transform: translateY(205px);
-      opacity: 1;
-      transition: transform 0.9s cubic-bezier(.4,0,.2,1), opacity 0.3s ease;
-    }
-
-    /* Once fully settled, hide it — the ty-preview card takes over */
-    .env-letter.settled {
-      opacity: 0;
-      transform: translateY(205px);
-      transition: opacity 0.35s ease;
-    }
-
-    /* Letter content */
-    .env-letter-salutation {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.3rem;
-      color: var(--rose);
-      text-shadow: 0 0 14px rgba(212,130,138,0.4);
-      line-height: 1.3;
-    }
-    .env-letter-divider {
-      width: 40px; height: 1px;
-      background: linear-gradient(90deg, rgba(201,168,76,0.6), transparent);
-      flex-shrink: 0;
-    }
-    .env-letter-preview {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.82rem;
-      line-height: 1.7;
-      color: rgba(253,246,236,0.6);
-      font-style: italic;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      flex-shrink: 0;
-    }
-    .env-letter-more {
-      font-size: 0.55rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(201,168,76,0.5);
-      margin-top: auto;
-    }
-
-    /* Shimmer particles that burst when envelope opens */
-    .env-particle {
-      position: absolute;
-      pointer-events: none;
-      border-radius: 50%;
-      z-index: 30;
-      animation: particleBurst 1s ease-out forwards;
-    }
-    @keyframes particleBurst {
-      0% { transform: translate(0, 0) scale(1); opacity: 1; }
-      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
-    }
-
-    /* Glow ring that pulses when fully open */
-    .env-glow-ring {
-      position: absolute;
-      inset: -4px;
+    .envelope::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom right, transparent 49.5%, #e8d8c4 50%) left / 50% 100% no-repeat,
+                  linear-gradient(to bottom left, transparent 49.5%, #e8d8c4 50%) right / 50% 100% no-repeat;
       border-radius: 6px;
-      border: 1px solid rgba(212,130,138,0);
-      transition: border-color 1s 1.5s, box-shadow 1s 1.5s;
-      pointer-events: none;
-      z-index: 1;
     }
-    .envelope-3d-wrapper.is-done .env-glow-ring {
-      border-color: rgba(212,130,138,0.25);
-      box-shadow: 0 0 30px rgba(212,130,138,0.15);
-      animation: glowPulse 3s 2s ease-in-out infinite;
+    .envelope::after {
+      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 58%;
+      background: #efe1cf; clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-radius: 6px 6px 0 0;
     }
-    @keyframes glowPulse {
-      0%,100% { box-shadow: 0 0 20px rgba(212,130,138,0.12); }
-      50% { box-shadow: 0 0 40px rgba(212,130,138,0.3); }
+    .seal {
+      position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+      width: 34px; height: 34px; border-radius: 50%; z-index: 2;
+      background: radial-gradient(circle at 35% 35%, #b5475a, var(--wine));
+      color: #fbe3e6; display: grid; place-items: center; font-size: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
     }
+    .envelope-btn:hover .envelope { transform: translateY(-4px) rotate(-2deg); }
+    .envelope-btn span.label { font-size: 0.85rem; letter-spacing: 0.28em; text-transform: uppercase; }
+    .bob { animation: bob 2.6s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-6px); } }
 
-    /* Floating sparkles from the opened letter */
-    .env-sparkle {
-      position: absolute;
-      pointer-events: none;
-      font-size: 1rem;
-      animation: sparkleFloat 2s ease-out forwards;
-      z-index: 25;
-    }
-    @keyframes sparkleFloat {
-      0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
-      100% { opacity: 0; transform: translateY(-80px) rotate(45deg) scale(0.3); }
-    }
-
-    /* ENVELOPE HINT */
-    .env-hint { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(253,246,236,0.28); margin-top: 12px; transition: opacity 0.5s; }
-    .envelope-3d-wrapper.is-done ~ .env-hint { opacity: 0; pointer-events: none; }
-
-    /* Open/close toggle button */
-    .env-reopen-btn {
-      display: none;
-      margin-top: 12px;
-      background: transparent;
-      border: 1px solid rgba(201,168,76,0.2);
-      color: rgba(201,168,76,0.5);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.65rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      padding: 7px 18px;
-      border-radius: 2px;
-      cursor: pointer;
-      transition: border-color 0.3s, color 0.3s;
-    }
-    .env-reopen-btn:hover { border-color: rgba(201,168,76,0.5); color: var(--gold); }
-    .envelope-3d-wrapper.is-done ~ .env-reopen-btn { display: inline-block; }
-
-    /* ══════════════════════════════════════════════
-       PREVIEW CARD — fades in as the animated letter card fades out
-    ══════════════════════════════════════════════ */
-    .ty-preview {
-      display: none;
-      margin-top: 0;
-      opacity: 0;
-    }
-    .ty-preview.visible {
-      display: block;
-      animation: previewFadeIn 0.6s 0.1s cubic-bezier(.16,1,.3,1) forwards;
-    }
-    @keyframes previewFadeIn {
-      0%   { opacity: 0; transform: translateY(8px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    .ty-preview-inner {
-      background: rgba(13,27,42,0.7);
-      border: 1px solid rgba(212,130,138,0.22);
-      border-radius: 0 0 4px 4px;
-      border-top: none;
-      padding: 28px 32px 36px;
-      text-align: center;
+    /* ── LETTER ── */
+    .letter-wrap { max-width: 720px; margin: 0 auto; }
+    .letter {
       position: relative;
-      /* Dynamic height with smooth expand */
-      transition: padding 0.4s;
+      background: #fffdf9;
+      background-image: repeating-linear-gradient(to bottom, transparent 0 37px, rgba(201,112,125,0.10) 37px 38px);
+      border-radius: 4px;
+      padding: clamp(36px, 7vw, 72px) clamp(26px, 7vw, 72px);
+      box-shadow: var(--shadow);
     }
-    .ty-preview-inner::before { content: ''; position: absolute; top: -1px; left: 20%; right: 20%; height: 1px; background: linear-gradient(90deg, transparent, var(--rose), transparent); }
-
-    /* Connector line that links preview to the envelope above it */
-    .ty-preview::before {
-      content: '';
-      display: block;
-      width: 1px;
-      height: 20px;
-      background: linear-gradient(180deg, rgba(212,130,138,0.5), rgba(212,130,138,0.15));
-      margin: 0 auto;
+    .letter::before {
+      content: ''; position: absolute; top: 0; bottom: 0; left: clamp(16px, 4vw, 40px);
+      width: 1px; background: rgba(201,112,125,0.25);
     }
-    .ty-preview-label { font-size: 0.62rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--rose); opacity: 0.6; margin-bottom: 14px; }
-    .ty-preview-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.1rem, 3.5vw, 1.35rem);
-      line-height: 2;
-      color: rgba(253,246,236,0.88);
-      font-style: italic;
-      white-space: pre-wrap;
-      word-break: break-word;
-      /* No max-height clamp — let it breathe */
+    .letter .greeting { font-size: clamp(2.2rem, 7vw, 3rem); color: var(--wine); margin-bottom: 18px; }
+    .letter .body p {
+      font-size: clamp(1.15rem, 3.4vw, 1.35rem); line-height: 1.75; margin-bottom: 1.1em;
+      white-space: pre-line;
     }
+    .letter .closing { margin-top: 30px; text-align: right; font-style: italic; font-size: 1.2rem; color: var(--ink-soft); }
+    .letter .signature { text-align: right; font-size: clamp(2.2rem, 7vw, 3rem); color: var(--wine); line-height: 1.1; }
 
-    /* Word count badge */
-    .ty-preview-meta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 8px;
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ── CONGRATS ── */
+    .congrats { text-align: center; }
+    .congrats-card {
+      max-width: 640px; margin: 0 auto; padding: 56px 30px;
+      border: 1px solid rgba(184,149,90,0.45); border-radius: 4px; position: relative;
+      background: rgba(255,253,249,0.6);
     }
-    .ty-preview-word-count {
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(253,246,236,0.22);
+    .congrats-card::before {
+      content: ''; position: absolute; inset: 8px; border: 1px solid rgba(184,149,90,0.25); border-radius: 2px; pointer-events: none;
     }
+    .congrats h2 { font-size: clamp(2.8rem, 10vw, 4.4rem); color: var(--wine); line-height: 1.05; margin-bottom: 18px; }
+    .congrats p { font-size: clamp(1.15rem, 3.4vw, 1.35rem); line-height: 1.7; color: var(--ink); white-space: pre-line; }
 
-    .ty-preview-from { margin-top: 20px; }
-    .ty-preview-from-name { font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--rose); text-shadow: 0 0 16px rgba(212,130,138,0.35); }
-    .ty-preview-from-note { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(253,246,236,0.28); margin-top: 2px; }
-    .ty-preview-actions { display: flex; gap: 10px; margin-top: 20px; justify-content: center; flex-wrap: wrap; }
-    .ty-act-btn { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; cursor: pointer; background: transparent; border: 1px solid rgba(253,246,236,0.14); border-radius: 2px; color: rgba(253,246,236,0.38); padding: 8px 16px; transition: border-color 0.3s, color 0.3s; font-family: 'Cormorant Garamond', serif; }
-    .ty-act-btn:hover { border-color: rgba(253,246,236,0.32); color: rgba(253,246,236,0.65); }
-    .ty-act-btn.gold { border-color: rgba(201,168,76,0.2); color: var(--gold); }
-    .ty-act-btn.gold:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); }
-
-    /* Long message scroll indicator */
-    .ty-preview-scroll-hint {
-      display: none;
-      font-size: 0.55rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(253,246,236,0.2);
-      margin-top: 10px;
-      animation: scrollBounce 2s ease-in-out infinite;
+    /* ── GALLERY ── */
+    .gallery-head { text-align: center; margin-bottom: 36px; }
+    .gallery-head h2 { font-size: clamp(2.8rem, 10vw, 4.2rem); color: var(--wine); line-height: 1; }
+    .gallery-head p { font-style: italic; color: var(--ink-soft); font-size: 1.15rem; margin-top: 10px; }
+    .upload-row { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 40px; }
+    .btn {
+      font: inherit; font-size: 0.9rem; letter-spacing: 0.22em; text-transform: uppercase;
+      padding: 14px 34px; border-radius: 999px; cursor: pointer;
+      background: var(--wine); color: #fff4f2; border: none;
+      box-shadow: 0 8px 22px rgba(140,47,63,0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    @keyframes scrollBounce {
-      0%,100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(140,47,63,0.3); }
+    .btn.ghost { background: transparent; color: var(--wine); border: 1px solid var(--wine); box-shadow: none; }
+    .status { font-size: 0.85rem; letter-spacing: 0.12em; color: var(--ink-soft); min-height: 1.2em; }
+    .status.error { color: #b3261e; }
+    #gallery-input { display: none; }
+
+    .gallery-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 30px 26px;
     }
-    .ty-preview.long-msg .ty-preview-scroll-hint { display: block; }
-
-    .rose-line { width: 52px; height: 1px; background: linear-gradient(90deg, transparent, var(--rose), transparent); margin: 12px auto; }
-
-    /* TOAST */
-    .toast { position: fixed; bottom: calc(var(--tab-h) + var(--safe-bottom) + 16px); left: 50%; transform: translateX(-50%) translateY(24px); background: rgba(10,18,32,0.96); border: 1px solid var(--gold); color: var(--gold-light); font-family: 'Cormorant Garamond', serif; font-size: 0.92rem; letter-spacing: 0.1em; padding: 12px 26px; border-radius: 2px; backdrop-filter: blur(12px); transition: transform 0.5s cubic-bezier(.16,1,.3,1), opacity 0.5s; opacity: 0; z-index: 500; white-space: nowrap; }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
-    /* PETALS */
-    .petal { position: fixed; pointer-events: none; z-index: 5; animation: petalFall linear infinite; opacity: 0; }
-    @keyframes petalFall { 0% { opacity: 0; transform: translateY(-20px) rotate(0deg); } 10% { opacity: 0.7; } 90% { opacity: 0.5; } 100% { opacity: 0; transform: translateY(110vh) rotate(360deg); } }
-
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-
-    /* RESPONSIVE */
-    @media (max-width: 680px) {
-      .arch-frame { padding: 24px 22px 40px; border-radius: 44% 44% 0 0 / 16% 16% 0 0; }
-      .cards-grid { grid-template-columns: 1fr; gap: 12px; }
-      .card { padding: 22px 18px; }
-      .ty-card { padding: 24px 18px; }
-      .ty-from-row { flex-direction: column; gap: 10px; }
-      .ty-actions { flex-direction: column; }
-      body { cursor: auto; }
-      #cursor { display: none; }
+    .polaroid {
+      background: #fff; padding: 12px 12px 46px; position: relative; cursor: zoom-in;
+      box-shadow: 0 10px 28px rgba(60, 30, 30, 0.14);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      animation: pop 0.6s ease both;
     }
-    @media (max-width: 480px) {
-      .hero { padding: 24px 12px 16px; padding-top: 32px; justify-content: flex-start; }
-      .arch-frame { padding: 20px 16px 32px; border-radius: 38% 38% 0 0 / 13% 13% 0 0; max-width: 100%; }
-      .corner { width: 16px; height: 16px; }
-      .corner-tl { top: 10px; left: 10px; } .corner-tr { top: 10px; right: 10px; }
-      .corner-bl { bottom: 10px; left: 10px; } .corner-br { bottom: 10px; right: 10px; }
-      .photo-frame { width: 74px; height: 74px; }
-      .title-main { font-size: clamp(2.1rem,10vw,3.4rem); }
-      .title-sub  { font-size: clamp(0.95rem,4.2vw,1.3rem); }
-      .name-value { font-size: clamp(1.2rem,6vw,1.85rem); }
-      .message { font-size: clamp(1.05rem,4vw,1.15rem); line-height: 1.9; max-width: 100%; }
-      .signature-line { font-size: 1.7rem; }
-      .cards-section { padding: 28px 12px 16px; }
-      .burst-btn { width: 85%; max-width: 300px; display: block; margin: 0 auto; padding: 16px; min-height: 52px; }
-      .thankyou-page { padding: 32px 12px 20px; }
-      .ty-card { padding: 20px 14px; }
-      .ty-textarea { min-height: 148px; font-size: 1rem; }
-      .toast { left: 12px; right: 12px; width: auto; text-align: center; font-size: 0.85rem; white-space: normal; }
-      .reactions-row { gap: 7px; }
-      .reaction-btn { padding: 8px 10px; min-width: 48px; }
-      .float-controls { top: 10px; right: 10px; gap: 6px; }
-      .float-btn { width: 36px; height: 36px; font-size: 0.88rem; }
-      .envelope-box { width: min(290px, 92vw); height: 172px; }
+    .polaroid:hover { transform: rotate(0deg) scale(1.03); box-shadow: 0 16px 36px rgba(60, 30, 30, 0.2); z-index: 2; }
+    @keyframes pop { from { opacity: 0; transform: translateY(16px) rotate(var(--tilt, 0deg)); } }
+    .polaroid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: var(--blush); }
+    .polaroid .cap {
+      position: absolute; left: 12px; right: 12px; bottom: 10px;
+      font-family: 'Pinyon Script', cursive; font-size: 1.35rem; color: var(--ink-soft);
+      text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    @media (max-width: 360px) { .arch-frame { padding: 18px 12px 28px; } .title-main { font-size: 1.9rem; } .name-value { font-size: 1.1rem; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+    .polaroid .del {
+      position: absolute; top: 18px; right: 18px; width: 28px; height: 28px; border-radius: 50%;
+      border: none; background: rgba(255,255,255,0.9); color: var(--wine); cursor: pointer;
+      font-size: 14px; opacity: 0; transition: opacity 0.2s;
+    }
+    .polaroid:hover .del, .polaroid:focus-within .del { opacity: 1; }
+    @media (hover: none) { .polaroid .del { opacity: 0.85; } }
+    .polaroid.uploading { cursor: default; }
+    .polaroid.uploading .ph {
+      aspect-ratio: 1 / 1; background: var(--blush); display: grid; place-items: center;
+      color: var(--wine); font-size: 1rem; letter-spacing: 0.15em;
+    }
+    .gallery-empty { text-align: center; color: var(--ink-soft); font-style: italic; font-size: 1.2rem; padding: 30px 0; }
 
-  /* ═══════════════════════════════════════════════════════════════
-     THEATRICAL CURTAIN OVERLAY
-  ═══════════════════════════════════════════════════════════════ */
-  #curtain-stage {
-    position: fixed; inset: 0; z-index: 9000;
-    pointer-events: all;
-    overflow: hidden;
-    cursor: pointer;
-    background: #0a1220;
-  }
-  #curtain-stage.opening { pointer-events: none; }
-  #curtain-stage.gone    { display: none; }
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 50; background: rgba(35, 18, 20, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 82vh; border: 10px solid #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .lb-btn {
+      position: absolute; background: none; border: none; color: #fbe3e6; cursor: pointer;
+      font-size: 2.6rem; line-height: 1; padding: 12px;
+    }
+    .lb-close { top: 10px; right: 14px; font-size: 2rem; }
+    .lb-prev { left: 8px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 8px; top: 50%; transform: translateY(-50%); }
+    .lb-count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #fbe3e6; letter-spacing: 0.2em; font-size: 0.85rem; }
 
-  /* Deep stage background with spotlight */
-  .curtain-bg {
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse 70% 60% at 50% 30%, rgba(201,168,76,0.09) 0%, transparent 70%),
-      radial-gradient(ellipse 45% 45% at 85% 85%, rgba(201,168,76,0.05) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 40% at 15% 70%, rgba(201,168,76,0.04) 0%, transparent 55%),
-      linear-gradient(180deg, #0a1220 0%, #0d1b2a 50%, #0a1220 100%);
-  }
+    footer { text-align: center; padding: 60px 20px 80px; color: var(--ink-soft); }
+    footer .script { font-size: 2rem; color: var(--wine); }
 
-  /* Spotlight beam from top */
-  .curtain-spotlight {
-    position: absolute;
-    top: 0; left: 50%;
-    transform: translateX(-50%);
-    width: 0; height: 0;
-    border-left: 160px solid transparent;
-    border-right: 160px solid transparent;
-    border-top: 100vh solid rgba(201,168,76,0.055);
-    pointer-events: none;
-    filter: blur(18px);
-    animation: spotBreath 4s ease-in-out infinite;
-  }
-  @keyframes spotBreath {
-    0%,100% { opacity: 0.7; transform: translateX(-50%) scaleX(1); }
-    50%      { opacity: 1;   transform: translateX(-50%) scaleX(1.18); }
-  }
+    /* Music toggle */
+    .music {
+      position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+      width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+      background: #fffdf9; color: var(--wine); font-size: 18px; box-shadow: var(--shadow);
+    }
+    .music.on { animation: beat 1.4s ease-in-out infinite; }
+    @keyframes beat { 15% { transform: scale(1.1); } 30% { transform: scale(1); } }
 
-  /* Stage floor reflection */
-  .curtain-floor {
-    position: absolute; bottom: 0; left: 0; right: 0; height: 18px;
-    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.18), rgba(201,168,76,0.3), rgba(201,168,76,0.18), transparent);
-    filter: blur(3px);
-  }
+    /* Edit mode (open the page with ?edit at the end of the address) */
+    .edit-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 45; display: none;
+      background: var(--wine); color: #fff4f2; padding: 10px 14px; font-size: 0.95rem;
+      align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+    }
+    body.editing .edit-bar { display: flex; }
+    body.editing [data-edit] { outline: 1px dashed var(--rose); outline-offset: 4px; border-radius: 2px; cursor: text; }
+    .edit-bar button { font: inherit; padding: 6px 16px; border-radius: 999px; border: 1px solid #fff4f2; background: #fff4f2; color: var(--wine); cursor: pointer; }
+    .edit-bar button.secondary { background: transparent; color: #fff4f2; }
 
-  /* Valance — decorative top border */
-  .curtain-valance {
-    position: absolute; top: 0; left: 0; right: 0; height: 90px;
-    background: linear-gradient(180deg, #060e1a 0%, #0d1b2a 60%, transparent 100%);
-    z-index: 20;
-    border-bottom: 1px solid rgba(201,168,76,0.3);
-    box-shadow: 0 8px 40px rgba(0,0,0,0.8);
-  }
-  .curtain-valance::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: repeating-linear-gradient(
-      90deg,
-      transparent 0px, transparent 28px,
-      rgba(201,168,76,0.15) 28px, rgba(201,168,76,0.15) 30px
-    );
-  }
-  .curtain-valance::after {
-    content: '';
-    position: absolute; bottom: -1px; left: 0; right: 0; height: 22px;
-    background: linear-gradient(180deg,
-      #0d1b2a 0%,
-      transparent 100%
-    );
-    /* Scalloped fringe via repeating radial */
-    -webkit-mask: repeating-radial-gradient(circle at 50% 0%, black 0 11px, transparent 11px 22px) 0 0 / 22px 100%;
-    mask: repeating-radial-gradient(circle at 50% 0%, black 0 11px, transparent 11px 22px) 0 0 / 22px 100%;
-  }
-
-  /* Gold fringe hanging from valance */
-  .curtain-fringe {
-    position: absolute; top: 82px; left: 0; right: 0;
-    height: 28px; z-index: 19; pointer-events: none;
-    background: repeating-linear-gradient(
-      90deg,
-      rgba(201,168,76,0.8) 0px, rgba(201,168,76,0.8) 2px,
-      transparent 2px, transparent 10px
-    );
-    -webkit-mask: linear-gradient(180deg, black 60%, transparent 100%);
-    mask: linear-gradient(180deg, black 60%, transparent 100%);
-  }
-
-  /* LEFT curtain panel */
-  .curtain-left {
-    position: absolute; top: 0; left: 0;
-    width: 52%; height: 100%;
-    z-index: 15;
-    transform-origin: left center;
-    transition: transform 1.8s cubic-bezier(.77,0,.18,1),
-                filter   1.8s ease;
-    will-change: transform;
-  }
-  .curtain-left.open {
-    transform: translateX(-91%) scaleX(0.28);
-    filter: brightness(0.4);
-  }
-
-  /* RIGHT curtain panel */
-  .curtain-right {
-    position: absolute; top: 0; right: 0;
-    width: 52%; height: 100%;
-    z-index: 15;
-    transform-origin: right center;
-    transition: transform 1.8s cubic-bezier(.77,0,.18,1),
-                filter   1.8s ease;
-    will-change: transform;
-  }
-  .curtain-right.open {
-    transform: translateX(91%) scaleX(0.28);
-    filter: brightness(0.4);
-  }
-
-  /* Curtain fabric texture — navy velvet look matching main page */
-  .curtain-fabric {
-    position: absolute; inset: 0;
-    background:
-      repeating-linear-gradient(
-        90deg,
-        rgba(0,0,0,0.18) 0px, transparent 4px, rgba(0,0,0,0.06) 8px, transparent 12px
-      ),
-      linear-gradient(180deg,
-        #0a1525 0%, #0f1f38 8%, #132440 15%,
-        #0d1b30 25%, #112038 35%, #0e1c34 45%,
-        #132440 55%, #0a1828 65%, #11203c 75%,
-        #0f1f38 85%, #0a1525 100%
-      );
-  }
-
-  /* Curtain inner shadow (depth illusion) */
-  .curtain-left .curtain-fabric::after,
-  .curtain-right .curtain-fabric::after {
-    content: '';
-    position: absolute; inset: 0;
-    pointer-events: none;
-  }
-  .curtain-left .curtain-fabric::after {
-    background: linear-gradient(90deg, rgba(5,10,20,0.65) 0%, transparent 40%, rgba(5,10,20,0.15) 100%);
-  }
-  .curtain-right .curtain-fabric::after {
-    background: linear-gradient(270deg, rgba(5,10,20,0.65) 0%, transparent 40%, rgba(5,10,20,0.15) 100%);
-  }
-
-  /* Vertical fold ripples on fabric */
-  .curtain-folds {
-    position: absolute; inset: 0; pointer-events: none;
-    background: repeating-linear-gradient(
-      90deg,
-      transparent 0px,
-      rgba(255,255,255,0.03) 18px,
-      rgba(0,0,0,0.12) 22px,
-      rgba(255,255,255,0.025) 26px,
-      transparent 36px
-    );
-  }
-
-  /* Tieback rope */
-  .curtain-rope {
-    position: absolute;
-    top: 42%; z-index: 18;
-    width: 44px; height: 44px;
-    border-radius: 50%;
-    border: 3px solid rgba(201,168,76,0.9);
-    box-shadow: 0 0 12px rgba(201,168,76,0.4), inset 0 0 8px rgba(201,168,76,0.2);
-    background: radial-gradient(circle at 35% 35%, #e8c97a, #8b6914);
-  }
-  .curtain-rope::after {
-    content: '✦';
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.8rem; color: rgba(201,168,76,0.9);
-  }
-  .curtain-left .curtain-rope  { right: -22px; }
-  .curtain-right .curtain-rope { left: -22px; }
-
-  /* Rope cord dangling from tieback */
-  .curtain-cord {
-    position: absolute; top: calc(42% + 30px); z-index: 17;
-    width: 3px; height: 120px;
-    background: linear-gradient(180deg, #c9a84c, #8b6914 60%, #c9a84c);
-    border-radius: 2px;
-  }
-  .curtain-left  .curtain-cord { right: -20px; }
-  .curtain-right .curtain-cord { left: -20px; }
-
-  /* Tassel at cord end */
-  .curtain-tassel {
-    position: absolute; top: calc(42% + 148px); z-index: 17;
-    width: 14px; height: 30px;
-    border-radius: 0 0 7px 7px;
-    background: linear-gradient(180deg, #c9a84c, #5a3d08);
-    animation: tassleSwing 3s ease-in-out infinite;
-  }
-  .curtain-left  .curtain-tassel { right: -25px; transform-origin: top center; }
-  .curtain-right .curtain-tassel { left: -25px;  transform-origin: top center; }
-  @keyframes tassleSwing {
-    0%,100% { transform: rotate(-4deg); }
-    50%      { transform: rotate( 4deg); }
-  }
-
-  /* Gold inner-edge trim on each panel */
-  .curtain-trim {
-    position: absolute; top: 0; bottom: 0;
-    width: 5px;
-    background: linear-gradient(180deg,
-      #e8c97a, #c9a84c 20%, #f5e6b8 40%, #c9a84c 60%, #e8c97a 80%, #c9a84c
-    );
-    box-shadow: 0 0 14px rgba(201,168,76,0.6);
-    z-index: 16;
-  }
-  .curtain-left  .curtain-trim { right: 0; }
-  .curtain-right .curtain-trim { left: 0; }
-
-  /* ── CENTRE CONTENT ── */
-  .curtain-center {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    z-index: 10; pointer-events: none;
-    gap: 0;
-  }
-
-  /* Decorative top ornament */
-  .curtain-ornament {
-    font-size: 1.4rem; color: var(--gold);
-    letter-spacing: 0.6em;
-    opacity: 0;
-    animation: ornIn 1s 0.4s cubic-bezier(.16,1,.3,1) forwards;
-    text-shadow: 0 0 20px rgba(201,168,76,0.6);
-    margin-bottom: 16px;
-  }
-  @keyframes ornIn { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:none; } }
-
-  /* "Congratulations" heading */
-  .curtain-title {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(3rem, 11vw, 7rem);
-    color: transparent;
-    background: linear-gradient(135deg, #f5e6b8 0%, #e8c97a 30%, #c9a84c 50%, #f5e6b8 70%, #e8c97a 100%);
-    -webkit-background-clip: text; background-clip: text;
-    background-size: 200% 200%;
-    animation: goldShimmer 3s ease-in-out infinite, titleIn 1.2s 0.6s cubic-bezier(.16,1,.3,1) both;
-    text-shadow: none;
-    filter: drop-shadow(0 0 30px rgba(201,168,76,0.5)) drop-shadow(0 4px 12px rgba(0,0,0,0.6));
-    line-height: 1.1;
-    text-align: center;
-    padding: 0 20px;
-  }
-  @keyframes goldShimmer {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-  @keyframes titleIn {
-    from { opacity:0; transform: scale(0.82) translateY(20px); }
-    to   { opacity:1; transform: scale(1)    translateY(0); }
-  }
-
-  /* Decorative divider under title */
-  .curtain-divider {
-    width: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    margin: 18px auto 14px;
-    animation: dividerExpand 1s 1.2s cubic-bezier(.16,1,.3,1) forwards;
-    opacity: 0;
-  }
-  @keyframes dividerExpand {
-    from { width: 0; opacity: 0; }
-    to   { width: min(320px, 70vw); opacity: 1; }
-  }
-
-  /* Subtitle */
-  .curtain-subtitle {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(0.85rem, 2.5vw, 1.1rem);
-    color: rgba(232,201,122,0.7);
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    opacity: 0;
-    animation: ornIn 1s 1.4s cubic-bezier(.16,1,.3,1) forwards;
-    margin-bottom: 48px;
-  }
-
-  /* Floating sparkle particles around title */
-  .curtain-particle {
-    position: absolute;
-    pointer-events: none;
-    border-radius: 50%;
-    background: radial-gradient(circle, #f5e6b8, #c9a84c);
-    animation: cPartFloat linear infinite;
-    opacity: 0;
-  }
-  @keyframes cPartFloat {
-    0%   { opacity: 0; transform: translateY(0) scale(0); }
-    15%  { opacity: 0.9; transform: translateY(-20px) scale(1); }
-    85%  { opacity: 0.6; }
-    100% { opacity: 0; transform: translateY(-110px) scale(0.3); }
-  }
-
-  /* TAP TO CONTINUE button */
-  .curtain-cta {
-    position: absolute;
-    bottom: clamp(32px, 7vh, 64px);
-    left: 50%; transform: translateX(-50%);
-    z-index: 25;
-    display: flex; flex-direction: column; align-items: center; gap: 12px;
-    pointer-events: all;
-    opacity: 0;
-    animation: ctaIn 1s 1.8s cubic-bezier(.16,1,.3,1) forwards;
-  }
-  @keyframes ctaIn {
-    from { opacity:0; transform: translateX(-50%) translateY(16px); }
-    to   { opacity:1; transform: translateX(-50%) translateY(0); }
-  }
-
-  .curtain-cta-label {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.45em;
-    text-transform: uppercase;
-    color: rgba(201,168,76,0.55);
-  }
-
-  .curtain-cta-btn {
-    display: flex; align-items: center; gap: 10px;
-    background: transparent;
-    border: 1px solid rgba(201,168,76,0.45);
-    border-radius: 2px;
-    color: var(--gold-light);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(0.85rem, 2.5vw, 1rem);
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    padding: 14px 36px;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s, color 0.3s;
-    animation: ctaPulse 2.5s 2.5s ease-in-out infinite;
-  }
-  .curtain-cta-btn::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.1), transparent);
-    transform: translateX(-100%);
-    animation: btnShimmer 2.5s 2s ease-in-out infinite;
-  }
-  @keyframes btnShimmer {
-    0%   { transform: translateX(-100%); }
-    60%  { transform: translateX(100%); }
-    100% { transform: translateX(100%); }
-  }
-  @keyframes ctaPulse {
-    0%,100% { box-shadow: 0 0 0   rgba(201,168,76,0); border-color: rgba(201,168,76,0.45); }
-    50%     { box-shadow: 0 0 22px rgba(201,168,76,0.28); border-color: rgba(201,168,76,0.75); }
-  }
-  .curtain-cta-btn:hover {
-    border-color: var(--gold);
-    color: #fff;
-    box-shadow: 0 0 28px rgba(201,168,76,0.3);
-  }
-  .curtain-cta-arrow {
-    font-size: 1.1rem;
-    animation: arrowBounce 1.4s ease-in-out infinite;
-  }
-  @keyframes arrowBounce {
-    0%,100% { transform: translateY(0); }
-    50%     { transform: translateY(4px); }
-  }
-
-  /* Stars canvas specifically for curtain */
-  #curtain-canvas {
-    position: absolute; inset: 0; z-index: 8; pointer-events: none;
-  }
-
-  /* Opening flash burst */
-  .curtain-flash {
-    position: absolute; inset: 0; z-index: 50;
-    background: radial-gradient(ellipse at 50% 40%, rgba(255,255,220,0.9) 0%, transparent 60%);
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.12s ease;
-  }
-  .curtain-flash.burst { opacity: 1; }
-  /* REPLY SECTION */
-  .reply-section {
-    position: relative; z-index: 2;
-    text-align: center;
-    padding: 6px 20px 32px;
-    max-width: 480px; margin: 0 auto;
-  }
-  .reply-toggle-wrap { margin-bottom: 0; }
-  .reply-toggle-btn {
-    background: transparent;
-    border: none;
-    color: rgba(253,246,236,0.28);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    cursor: pointer;
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 12px;
-    border-radius: 2px;
-    transition: color 0.4s;
-  }
-  .reply-toggle-btn:hover { color: rgba(201,168,76,0.6); }
-  .reply-toggle-icon { font-size: 0.9rem; opacity: 0.6; }
-
-  .reply-box {
-    max-height: 0; overflow: hidden;
-    transition: max-height 0.5s cubic-bezier(.16,1,.3,1), opacity 0.4s;
-    opacity: 0;
-  }
-  .reply-box.open {
-    max-height: 320px; opacity: 1;
-  }
-  .reply-inner {
-    margin-top: 16px;
-    background: rgba(13,27,42,0.5);
-    border: 1px solid rgba(201,168,76,0.13);
-    border-radius: 3px;
-    padding: 22px 20px 18px;
-    backdrop-filter: blur(10px);
-    text-align: left;
-  }
-  .reply-label {
-    font-size: 0.62rem; letter-spacing: 0.32em; text-transform: uppercase;
-    color: rgba(201,168,76,0.5); margin-bottom: 12px;
-  }
-  .reply-textarea {
-    width: 100%;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(201,168,76,0.15);
-    border-radius: 2px;
-    color: var(--cream);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem; line-height: 1.75;
-    padding: 12px 14px;
-    outline: none; resize: none;
-    transition: border-color 0.3s;
-    -webkit-appearance: none;
-  }
-  .reply-textarea::placeholder { color: rgba(253,246,236,0.22); font-style: italic; }
-  .reply-textarea:focus { border-color: rgba(201,168,76,0.35); }
-  .reply-actions {
-    display: flex; gap: 10px; margin-top: 12px; align-items: center;
-  }
-  .reply-send-btn {
-    background: transparent;
-    border: 1px solid rgba(201,168,76,0.35);
-    color: var(--gold-light);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase;
-    padding: 9px 22px; border-radius: 2px; cursor: pointer;
-    transition: border-color 0.3s, background 0.3s, color 0.3s;
-  }
-  .reply-send-btn:hover { border-color: var(--gold); background: rgba(201,168,76,0.07); }
-  .reply-cancel-btn {
-    background: transparent; border: none;
-    color: rgba(253,246,236,0.22);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
-    cursor: pointer; transition: color 0.3s;
-    padding: 8px 6px;
-  }
-  .reply-cancel-btn:hover { color: rgba(253,246,236,0.45); }
-
-  .reply-sent {
-    display: none; margin-top: 18px;
-    animation: fadeUp 0.6s cubic-bezier(.16,1,.3,1) forwards;
-    text-align: center;
-  }
-  .reply-sent.show { display: block; }
-  .reply-sent-icon { font-size: 1.3rem; display: block; margin-bottom: 8px; }
-  .reply-sent-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(0.92rem, 2.5vw, 1.05rem);
-    color: rgba(253,246,236,0.72); font-style: italic; line-height: 1.75;
-    white-space: pre-wrap; word-break: break-word;
-    max-width: 380px; margin: 0 auto 12px;
-  }
-  .reply-edit-btn {
-    background: transparent; border: none;
-    color: rgba(253,246,236,0.22);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
-    cursor: pointer; transition: color 0.3s; padding: 4px;
-  }
-  .reply-edit-btn:hover { color: rgba(201,168,76,0.5); }
-
-
-  /* ═══════════════════════════════════════════
-     PHOTO GALLERY PAGE
-  ═══════════════════════════════════════════ */
-  .gallery-page { position:relative;z-index:2;max-width:960px;margin:0 auto;padding:44px 20px 32px; }
-  .gallery-header { text-align:center;margin-bottom:36px;animation:fadeUp 0.8s 0.1s cubic-bezier(.16,1,.3,1) both; }
-  .gallery-eyebrow { font-size:0.72rem;letter-spacing:0.38em;text-transform:uppercase;color:var(--gold);opacity:0.85;margin-bottom:10px; }
-  .gallery-title { font-family:'Great Vibes',cursive;font-size:clamp(2.4rem,7vw,4rem);color:var(--gold-light);text-shadow:0 0 40px rgba(201,168,76,0.35);line-height:1.15; }
-  .gallery-subtitle { font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(0.9rem,2.6vw,1.1rem);color:rgba(253,246,236,0.5);margin-top:6px; }
-  .gallery-upload-area { display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:32px;animation:fadeUp 0.8s 0.2s cubic-bezier(.16,1,.3,1) both; }
-  .gallery-count { font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(253,246,236,0.28); }
-  .gallery-upload-btn { background:transparent;border:1px solid rgba(201,168,76,0.4);color:var(--gold-light);font-family:'Cormorant Garamond',serif;font-size:0.92rem;letter-spacing:0.24em;text-transform:uppercase;padding:15px 48px;border-radius:2px;cursor:pointer;position:relative;overflow:hidden;transition:color 0.3s,box-shadow 0.3s; }
-  .gallery-upload-btn::after { content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.35s cubic-bezier(.16,1,.3,1);z-index:-1; }
-  .gallery-upload-btn:hover::after { transform:scaleX(1); }
-  .gallery-upload-btn:hover { color:var(--midnight);box-shadow:0 8px 24px rgba(201,168,76,0.2); }
-  .gallery-upload-hint { font-size:0.63rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(253,246,236,0.2); }
-  #gallery-input { display:none; }
-  .gallery-empty { text-align:center;padding:64px 20px;border:1px dashed rgba(201,168,76,0.18);border-radius:4px;background:rgba(13,27,42,0.35);animation:fadeUp 0.8s 0.3s cubic-bezier(.16,1,.3,1) both; }
-  .gallery-empty-icon { font-size:3rem;margin-bottom:14px;display:block;opacity:0.4; }
-  .gallery-empty-text { font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:rgba(253,246,236,0.3);line-height:1.9; }
-  /* LANDSCAPE 16:9 grid */
-  .gallery-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px; }
-  .gallery-item { position:relative;border:1px solid rgba(201,168,76,0.16);border-radius:4px;overflow:hidden;background:rgba(13,27,42,0.6);cursor:pointer;animation:fadeUp 0.6s cubic-bezier(.16,1,.3,1) both;transition:transform 0.4s cubic-bezier(.16,1,.3,1),box-shadow 0.4s,border-color 0.4s;aspect-ratio:16/9; }
-  .gallery-item:hover { transform:translateY(-5px) scale(1.01);box-shadow:0 22px 50px rgba(0,0,0,0.5),0 0 28px rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.42); }
-  .gallery-item img { width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s cubic-bezier(.16,1,.3,1); }
-  .gallery-item:hover img { transform:scale(1.05); }
-  .gallery-item::before,.gallery-item::after { content:'';position:absolute;width:14px;height:14px;border-color:rgba(201,168,76,0.28);border-style:solid;z-index:4;pointer-events:none;transition:border-color 0.3s; }
-  .gallery-item::before { top:8px;left:8px;border-width:1px 0 0 1px; }
-  .gallery-item::after  { bottom:8px;right:8px;border-width:0 1px 1px 0; }
-  .gallery-item:hover::before,.gallery-item:hover::after { border-color:rgba(201,168,76,0.6); }
-  /* Upload progress overlay */
-  .gallery-item-uploading { position:absolute;inset:0;background:rgba(8,14,26,0.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:10;backdrop-filter:blur(4px); }
-  .gallery-progress-bar-wrap { width:70%;height:3px;background:rgba(201,168,76,0.15);border-radius:2px;overflow:hidden; }
-  .gallery-progress-bar { height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:2px;width:0%;transition:width 0.3s ease; }
-  .gallery-progress-label { font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(253,246,236,0.4); }
-  .gallery-delete-btn { position:absolute;top:9px;right:9px;width:30px;height:30px;border-radius:50%;background:rgba(8,14,26,0.82);border:1px solid rgba(212,130,138,0.4);color:var(--rose);font-size:0.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.25s,transform 0.2s;backdrop-filter:blur(8px);z-index:6; }
-  .gallery-item:hover .gallery-delete-btn { opacity:1; }
-  .gallery-delete-btn:hover { transform:scale(1.18);background:rgba(180,60,70,0.55); }
-  .gallery-item-caption { position:absolute;bottom:0;left:0;right:0;padding:24px 12px 10px;background:linear-gradient(0deg,rgba(6,12,22,0.88) 0%,transparent 100%);font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(253,246,236,0.4);transform:translateY(4px);opacity:0;transition:opacity 0.3s,transform 0.3s;z-index:3; }
-  .gallery-item:hover .gallery-item-caption { opacity:1;transform:none; }
-  /* Lightbox */
-  .gallery-lightbox { position:fixed;inset:0;z-index:800;background:rgba(4,8,16,0.97);display:none;align-items:center;justify-content:center;flex-direction:column;backdrop-filter:blur(18px); }
-  .gallery-lightbox.open { display:flex; }
-  .lb-img-wrap { position:relative;max-width:94vw;max-height:80vh;display:flex;align-items:center;justify-content:center; }
-  .lb-img-wrap img { max-width:94vw;max-height:80vh;object-fit:contain;border:1px solid rgba(201,168,76,0.2);border-radius:3px;box-shadow:0 0 80px rgba(201,168,76,0.07),0 30px 80px rgba(0,0,0,0.7);animation:lbImgIn 0.32s cubic-bezier(.16,1,.3,1); }
-  @keyframes lbImgIn { from{opacity:0;transform:scale(0.94)} to{opacity:1;transform:none} }
-  .lb-close { position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:rgba(10,18,32,0.88);border:1px solid rgba(201,168,76,0.28);color:var(--gold);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);transition:border-color 0.3s,transform 0.25s;z-index:810; }
-  .lb-close:hover { border-color:var(--gold);transform:scale(1.1) rotate(90deg); }
-  .lb-nav { position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(10,18,32,0.88);border:1px solid rgba(201,168,76,0.22);color:var(--gold);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);transition:border-color 0.3s,background 0.3s;z-index:810; }
-  .lb-nav:hover { border-color:var(--gold);background:rgba(201,168,76,0.08); }
-  .lb-prev { left:12px; } .lb-next { right:12px; }
-  .lb-footer { margin-top:14px;text-align:center; }
-  .lb-counter { font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(253,246,236,0.28); }
-  .lb-gold-line { width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:7px auto 0; }
-  /* Sync badge */
-  .gallery-sync-badge { display:inline-flex;align-items:center;gap:6px;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(253,246,236,0.22);margin-top:4px;transition:color 0.4s; }
-  .gallery-sync-badge.uploading { color:rgba(201,168,76,0.65); }
-  .gallery-sync-badge.synced  { color:rgba(100,200,120,0.65); }
-  .gallery-sync-badge.error   { color:rgba(212,130,138,0.65); }
-  .sync-dot { width:5px;height:5px;border-radius:50%;background:currentColor; }
-  .gallery-sync-badge.uploading .sync-dot { animation:syncPulse 0.8s ease-in-out infinite; }
-  @keyframes syncPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
-  @media (max-width:640px) { .gallery-grid{grid-template-columns:1fr;gap:14px} .gallery-delete-btn{opacity:1} }
-  @media (min-width:641px) and (max-width:900px) { .gallery-grid{grid-template-columns:repeat(2,1fr)} }
+    @media (prefers-reduced-motion: reduce) {
+      .petal, .bob, .music.on { animation: none !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
   </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════════════════
-     THEATRICAL OPENING CURTAIN
-═══════════════════════════════════════════════════════ -->
-<div id="curtain-stage" onclick="openCurtain()">
+<!-- =====================================================================
+     ✍️  YOUR MESSAGE TO HER — EDIT THIS PART
+     ---------------------------------------------------------------------
+     Change the text between the quotes below. Leave a blank line between
+     paragraphs in the letter. Save the file and you're done.
 
-  <!-- Stage background & effects -->
-  <div class="curtain-bg"></div>
-  <div class="curtain-spotlight"></div>
-  <div class="curtain-floor"></div>
-  <canvas id="curtain-canvas"></canvas>
-  <div class="curtain-flash" id="curtain-flash"></div>
+     Tip: you can also edit it right on the website. Open the site with
+     ?edit at the end of the address (e.g. https://your-site/?edit),
+     click any text to type, then press "Save". Saved text shows up for
+     everyone and replaces what's written here.
+     ===================================================================== -->
+<script>
+  window.LOVE_LETTER = {
+    herName: "Febe",
+    yourName: "Rhandel",
 
-  <!-- Valance (top decorative border) + fringe -->
-  <div class="curtain-valance"></div>
-  <div class="curtain-fringe"></div>
+    heroTitle: "For You, Febe",
+    heroSubtitle: "A little letter, a big congratulations, and some of my favorite memories with you.",
 
-  <!-- LEFT PANEL -->
-  <div class="curtain-left" id="curtain-left">
-    <div class="curtain-fabric">
-      <div class="curtain-folds"></div>
-    </div>
-    <div class="curtain-trim"></div>
-    <div class="curtain-rope"></div>
-    <div class="curtain-cord"></div>
-    <div class="curtain-tassel"></div>
-  </div>
+    greeting: "Dear Febe,",
+    letter:
+`Write your letter here. Tell her what she means to you, the moments you'll never forget, and the little things that make her so special.
 
-  <!-- RIGHT PANEL -->
-  <div class="curtain-right" id="curtain-right">
-    <div class="curtain-fabric">
-      <div class="curtain-folds"></div>
-    </div>
-    <div class="curtain-trim"></div>
-    <div class="curtain-rope"></div>
-    <div class="curtain-cord"></div>
-    <div class="curtain-tassel"></div>
-  </div>
+This is your space to say everything, in your own words. Add as many paragraphs as you like, just leave an empty line between them.
 
-  <!-- Centre content -->
-  <div class="curtain-center">
-    <div class="curtain-ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
-    <h1 class="curtain-title">Congratulations</h1>
-    <div class="curtain-divider"></div>
-    <p class="curtain-subtitle">A special moment awaits</p>
-  </div>
+And always remember how proud I am of you.`,
+    closing: "Always cheering for you,",
 
-  <!-- Tap to continue -->
-  <div class="curtain-cta" id="curtain-cta">
-    <span class="curtain-cta-label">✦ &nbsp; tap anywhere &nbsp; ✦</span>
-    <button class="curtain-cta-btn">
-      <span>Open</span>
-      <span class="curtain-cta-arrow">▼</span>
-    </button>
-  </div>
+    congratsTitle: "Congratulations, Febe!",
+    congratsMessage:
+`Write your congratulations here. You worked so hard for this, and I'm so proud of everything you've achieved.
 
-</div>
-<!-- END CURTAIN -->
+Here's to you, and to every dream still ahead of you.`,
 
-<div id="progress-bar"></div>
-<div id="cursor"></div>
-<canvas id="stars-canvas"></canvas>
-<canvas id="confetti-canvas"></canvas>
-<canvas id="sparkle-canvas"></canvas>
-<div class="ambient"></div>
+    galleryTitle: "Moments with You",
+    gallerySubtitle: "Every photo, a moment I'm grateful for."
+  };
+</script>
+<!-- ===================================================================== -->
 
-<div class="float-controls">
-  <button class="float-btn" id="music-btn" onclick="toggleMusic()">
-    <span class="music-icon" id="music-icon">🎵</span>
-    <span class="tip">Music</span>
-  </button>
-  <button class="float-btn" id="heart-btn" onclick="toggleHeartMode()">
-    💝<span class="tip">Hearts</span>
-  </button>
+<div class="edit-bar" id="edit-bar">
+  <span>✍️ Editing mode: click any outlined text to change it.</span>
+  <button id="edit-save">Save</button>
+  <button id="edit-exit" class="secondary">Exit</button>
 </div>
 
-<input type="file" id="photo-input" accept="image/*" onchange="handlePhoto(this)"/>
+<div id="petals" aria-hidden="true"></div>
 
-<!-- PAGE 1 -->
-<div class="page active" id="page-congrats">
+<main>
+  <!-- HERO -->
   <section class="hero">
-    <div class="arch-frame">
-      <div class="corner corner-tl"></div><div class="corner corner-tr"></div>
-      <div class="corner corner-bl"></div><div class="corner corner-br"></div>
-      <div class="top-ornament"><span>✦</span></div>
+    <p class="eyebrow">A letter for <span data-field="herName">Febe</span></p>
+    <h1 class="script" data-field="heroTitle" data-edit></h1>
+    <p class="sub" data-field="heroSubtitle" data-edit></p>
+    <button class="envelope-btn" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})" aria-label="Open the letter">
+      <div class="envelope bob"><div class="seal">♥</div></div>
+      <span class="label">Open me</span>
+    </button>
+  </section>
 
-      <div class="photo-frame" onclick="document.getElementById('photo-input').click()" title="Add her photo">
-        <img id="photo-img" alt=""/><div class="photo-placeholder" id="photo-ph"><span class="ph-icon">📷</span>Add photo</div>
-      </div>
-
-      <p class="eyebrow">A special message for you</p>
-      <span class="cap-emoji">🎓</span>
-      <div class="gold-line wide"></div>
-      <h1 class="title-main">Congratulations</h1>
-      <p class="title-sub">You Did It 🩶</p>
-      <div class="gold-line" style="margin-top:12px;"></div>
-      <div class="name-plate">
-        <p class="name-label">To the wonderful</p>
-        <p class="name-value" id="grad-name">Febe Madrona Dequiña</p>
-      </div>
-      <div class="gold-line"></div>
-      <p class="message" id="hero-message"></p>
-      <div class="signature-wrap">
-        <div class="gold-line"></div>
-        <p class="signature-line">With all my heart 💛</p>
-        <p class="signature-note">RHANDEL</p>
-      </div>
+  <!-- LETTER -->
+  <section id="letter">
+    <div class="letter-wrap reveal">
+      <article class="letter">
+        <p class="greeting script" data-field="greeting" data-edit></p>
+        <div class="body" data-field="letter" data-edit data-multiline></div>
+        <p class="closing" data-field="closing" data-edit></p>
+        <p class="signature script" data-field="yourName" data-edit></p>
+      </article>
     </div>
   </section>
 
-  <section class="cards-section">
-    <p class="section-label">✦ &nbsp; A few things I admire about you &nbsp; ✦</p>
-    <div class="cards-grid">
-      <div class="card"><div class="card-icon">✨</div><div class="card-title">Your Brilliance</div><p class="card-text">Your mind is one of the most beautiful things about you. The way you make everything seem so effortless is something I truly admire.</p></div>
-      <div class="card"><div class="card-icon">🌸</div><div class="card-title">Your Kindness</div><p class="card-text">I really admire how kind you are to everyone. The way you treated me, even when I was always shy around you, meant more than you probably realize.</p></div>
-      <div class="card"><div class="card-icon">🌟</div><div class="card-title">Your Future</div><p class="card-text">You've faced everything with strength and calm. I'm certain you're going to do the most amazing things in the world ahead of you.</p></div>
+  <!-- CONGRATULATIONS -->
+  <section class="congrats">
+    <div class="congrats-card reveal">
+      <div class="heart-divider">♥</div>
+      <h2 class="script" data-field="congratsTitle" data-edit></h2>
+      <p data-field="congratsMessage" data-edit data-multiline></p>
+      <div class="heart-divider">♥</div>
     </div>
   </section>
 
-  <div class="burst-wrap">
-    <button class="burst-btn" onclick="triggerConfetti()">🎉 &nbsp; Celebrate with Confetti &nbsp; 🎉</button>
-  </div>
-
-  <!-- SUBTLE REPLY SECTION -->
-  <div class="reply-section" id="reply-section">
-    <div class="reply-toggle-wrap">
-      <button class="reply-toggle-btn" id="reply-toggle-btn" onclick="toggleReplyBox()">
-        <span class="reply-toggle-icon">✉</span>
-        <span class="reply-toggle-text">Leave a note</span>
-      </button>
+  <!-- MEMORIES GALLERY (photo upload) -->
+  <section id="memories">
+    <div class="gallery-head reveal">
+      <h2 class="script" data-field="galleryTitle" data-edit></h2>
+      <p data-field="gallerySubtitle" data-edit></p>
     </div>
-    <div class="reply-box" id="reply-box">
-      <div class="reply-inner">
-        <div class="reply-header">
-          <div class="gold-line" style="width:40px;margin:0 0 10px;"></div>
-          <p class="reply-label">Your words</p>
-        </div>
-        <textarea class="reply-textarea" id="reply-textarea" placeholder="Write something here…" rows="4"></textarea>
-        <div class="reply-actions">
-          <button class="reply-send-btn" onclick="sendReply()">Send ✦</button>
-          <button class="reply-cancel-btn" onclick="toggleReplyBox()">Maybe later</button>
-        </div>
-      </div>
+    <div class="upload-row">
+      <input type="file" id="gallery-input" accept="image/*" multiple />
+      <button class="btn" onclick="document.getElementById('gallery-input').click()">♡ &nbsp;Add our photos</button>
+      <span class="status" id="gallery-status"></span>
     </div>
-    <div class="reply-sent" id="reply-sent">
-      <span class="reply-sent-icon">💛</span>
-      <p class="reply-sent-text" id="reply-sent-text"></p>
-      <button class="reply-edit-btn" onclick="editReply()">Edit note</button>
-    </div>
-  </div>
-</div>
-
-<!-- PAGE 2 -->
-<div class="page" id="page-thankyou">
-  <div class="thankyou-page">
-    <div class="ty-header">
-      <p class="ty-eyebrow">✦ &nbsp; From the heart &nbsp; ✦</p>
-      <h2 class="ty-title">My Thank You</h2>
-      <div class="rose-line"></div>
-      <p class="ty-subtitle">my personal message for you</p>
-    </div>
-
-    <!-- ADVANCED ENVELOPE SCENE -->
-    <div class="envelope-scene" id="env-scene">
-      <div class="envelope-3d-wrapper" id="env-wrapper" onclick="revealEnvelope()">
-        <div class="env-glow-ring"></div>
-        <div class="envelope-box" id="env-box">
-
-          <!-- LETTER — rises upward, must be BELOW flap in z-order when hidden -->
-          <div class="env-letter" id="env-letter">
-            <div class="env-letter-salutation" id="env-letter-salutation">Dear Febe,</div>
-            <div class="env-letter-divider"></div>
-            <p class="env-letter-preview" id="env-letter-preview">Tap to open and read the message…</p>
-            <p class="env-letter-more">✦ tap to read ✦</p>
-          </div>
-
-          <!-- ENVELOPE BODY — overflow:hidden rectangle with folds/decor/stamp/address -->
-          <div class="env-body">
-            <div class="env-deco-corner tl"></div>
-            <div class="env-deco-corner tr"></div>
-            <div class="env-deco-corner bl"></div>
-            <div class="env-deco-corner br"></div>
-            <div class="env-deco-line top"></div>
-            <div class="env-deco-line bottom"></div>
-            <div class="env-side-left"></div>
-            <div class="env-side-right"></div>
-            <div class="env-bottom-fold"></div>
-            <div class="env-stamp">💛</div>
-            <div class="env-address">
-              <p class="env-address-to">To</p>
-              <p class="env-address-name" id="env-to-name">Febe</p>
-            </div>
-          </div>
-
-          <!-- WAX SEAL — on top of env-body, animates off when opened -->
-          <div class="env-seal" id="env-seal">
-            <div class="env-seal-circle">💌</div>
-          </div>
-
-          <!-- FLAP — on top of everything, rotates open -->
-          <div class="env-flap" id="env-flap">
-            <div class="env-flap-face"></div>
-            <div class="env-flap-fold"></div>
-            <div class="env-flap-edge"></div>
-          </div>
-          <div class="env-flap-shadow"></div>
-
-        </div>
-      </div>
-      <p class="env-hint" id="env-hint">✦ &nbsp; Tap the envelope to open &nbsp; ✦</p>
-      <button class="env-reopen-btn" id="env-reopen-btn" onclick="reopenEnvelope()">↺ &nbsp; Re-seal &amp; Close</button>
-
-      <!-- PREVIEW slides down from envelope when opened -->
-      <div class="ty-preview" id="ty-preview">
-        <div class="ty-preview-inner">
-          <div class="rose-line"></div>
-          <p class="ty-preview-text" id="ty-preview-text"></p>
-          <div class="ty-preview-meta">
-            <span class="ty-preview-word-count" id="ty-preview-word-count"></span>
-          </div>
-          <div class="ty-preview-from">
-            <div class="rose-line"></div>
-            <p class="ty-preview-from-name" id="ty-preview-from"></p>
-            <p class="ty-preview-from-note">With love</p>
-          </div>
-        </div>
-        <p class="ty-preview-scroll-hint">↓ &nbsp; scroll to read &nbsp; ↓</p>
-        <div class="ty-preview-actions">
-          <button class="ty-act-btn" onclick="editMessage()">✏ &nbsp; Edit</button>
-          <button class="ty-act-btn gold" onclick="downloadMessage()">⬇ &nbsp; Save as Image</button>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="ty-card" id="ty-input-section">
-      <label class="ty-field-label" for="ty-msg">Your Message</label>
-      <textarea class="ty-textarea" id="ty-msg" placeholder="Dear Febe, I just wanted you to know…" spellcheck="true"></textarea>
-      <div class="ty-from-row">
-        <div class="ty-input-wrap"><label class="ty-field-label" for="ty-from">From</label><input class="ty-input" id="ty-from" type="text" placeholder="Your name…"/></div>
-        <div class="ty-input-wrap"><label class="ty-field-label" for="ty-to">To</label><input class="ty-input" id="ty-to" type="text" value="Febe"/></div>
-      </div>
-      <div class="ty-actions">
-        <button class="ty-btn ty-btn-save" onclick="saveMessage()">💌 &nbsp; Seal &amp; Send</button>
-        <button class="ty-btn ty-btn-download" onclick="downloadMessage()">⬇ &nbsp; Save as Image</button>
-        <button class="ty-btn ty-btn-clear" onclick="clearMessage()">Clear</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<input type="file" id="gallery-input" accept="image/*" multiple onchange="handleGalleryUpload(this)"/>
-
-<!-- PAGE 3: PHOTOS -->
-<div class="page" id="page-photos">
-  <div class="gallery-page">
-    <div class="gallery-header">
-      <p class="gallery-eyebrow">✦ &nbsp; Captured memories &nbsp; ✦</p>
-      <h2 class="gallery-title">Graduation Moments</h2>
-      <div class="gold-line wide" style="margin:14px auto;"></div>
-    </div>
-    <div class="gallery-upload-area">
-      <span class="gallery-count" id="gallery-count">📷 &nbsp; No photos yet</span>
-      <button class="gallery-upload-btn" onclick="document.getElementById('gallery-input').click()">
-        ✦ &nbsp; Add Graduation Photos &nbsp; ✦
-      </button>
-      <span class="gallery-sync-badge" id="gallery-sync-badge">
-        <span class="sync-dot"></span>
-        <span id="gallery-sync-text"></span>
-      </span>
-    </div>
-    <div id="gallery-empty" class="gallery-empty">
-      <span class="gallery-empty-icon">🎓</span>
-      <p class="gallery-empty-text">Your beautiful graduation photos will appear here.</p>
-    </div>
+    <p class="gallery-empty" id="gallery-empty">Our memories will live here. Add the first one ♡</p>
     <div class="gallery-grid" id="gallery-grid"></div>
-  </div>
+  </section>
+
+  <footer>
+    <p class="script">with all my heart</p>
+    <p>— <span data-field="yourName"></span></p>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="lb-btn lb-close" aria-label="Close" onclick="closeLightbox()">✕</button>
+  <button class="lb-btn lb-prev" aria-label="Previous" onclick="lbNav(-1)">‹</button>
+  <img id="lb-img" alt="" />
+  <button class="lb-btn lb-next" aria-label="Next" onclick="lbNav(1)">›</button>
+  <p class="lb-count" id="lb-count"></p>
 </div>
 
-<!-- LIGHTBOX -->
-<div class="gallery-lightbox" id="gallery-lightbox">
-  <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
-  <button class="lb-nav lb-prev" onclick="lbNav(-1)">&#8249;</button>
-  <div class="lb-img-wrap"><img id="lb-img" src="" alt=""/></div>
-  <button class="lb-nav lb-next" onclick="lbNav(1)">&#8250;</button>
-  <div class="lb-footer">
-    <p class="lb-counter" id="lb-counter"></p>
-    <div class="lb-gold-line"></div>
-  </div>
-</div>
-
-<nav class="tab-nav">
-  <button class="tab-btn active" id="tab-congrats" onclick="switchTab('congrats')"><span class="tab-icon">🎓</span><span>Congratulations</span></button>
-  <button class="tab-btn" id="tab-thankyou" onclick="switchTab('thankyou')"><span class="tab-icon">💌</span><span>My Thank You</span></button>
-  <button class="tab-btn" id="tab-photos" onclick="switchTab('photos')"><span class="tab-icon">📷</span><span>Photos</span></button>
-</nav>
-
-<div class="toast" id="toast"></div>
+<button class="music" id="music-btn" aria-label="Play music" title="Play our song">♪</button>
 
 <script>
-// ── SCROLL PROGRESS ────────────────────────────
-window.addEventListener('scroll', () => {
-  const h = document.documentElement.scrollHeight - window.innerHeight;
-  document.getElementById('progress-bar').style.width = (h > 0 ? window.scrollY / h * 100 : 0) + '%';
-});
-
-// ── CUSTOM CURSOR ──────────────────────────────
-const cursor = document.getElementById('cursor');
-document.addEventListener('mousemove', e => {
-  cursor.style.left = e.clientX + 'px';
-  cursor.style.top  = e.clientY + 'px';
-});
-document.addEventListener('mousedown', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2.2)'; cursor.style.opacity = '0.5'; });
-document.addEventListener('mouseup',   () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)';   cursor.style.opacity = '0.9'; });
-
-// ── SPARKLE TRAIL ─────────────────────────────
-(() => {
-  const sc = document.getElementById('sparkle-canvas');
-  const st = sc.getContext('2d');
-  let sparks = [];
-  function rz() { sc.width = window.innerWidth; sc.height = window.innerHeight; }
-  rz(); window.addEventListener('resize', rz);
-
-  function addSpark(x, y) {
-    for (let i = 0; i < 4; i++) sparks.push({ x, y, vx: (Math.random()-.5)*3, vy: (Math.random()-.5)*3-1, r: Math.random()*2.5+1, life: 1, color: Math.random()>.5 ? '#e8c97a' : '#f2c4c4' });
-  }
-
-  let lx = 0, ly2 = 0;
-  document.addEventListener('mousemove', e => { if (Math.hypot(e.clientX-lx, e.clientY-ly2) > 6) { addSpark(e.clientX, e.clientY); lx = e.clientX; ly2 = e.clientY; } });
-  document.addEventListener('touchmove', e => { const t = e.touches[0]; addSpark(t.clientX, t.clientY); }, { passive: true });
-
-  (function loop() {
-    st.clearRect(0, 0, sc.width, sc.height);
-    sparks = sparks.filter(s => s.life > 0.02);
-    sparks.forEach(s => { s.x += s.vx; s.y += s.vy; s.vy += 0.06; s.life -= 0.035; st.save(); st.globalAlpha = s.life; st.beginPath(); st.arc(s.x, s.y, s.r, 0, Math.PI*2); st.fillStyle = s.color; st.fill(); st.restore(); });
-    requestAnimationFrame(loop);
-  })();
-})();
-
-// ── MUSIC — DepEd Graduation / Aida March (embedded MP3, works offline) ──
-let audio = null, musicOn = false;
-
-function initAudio() {
-  if (audio) return;
-  audio = new Audio('Married Life (from Up) - Michael Giacchino _ Cover by Jacob\'s Piano.mp3');
-  audio.loop = true;
-  audio.volume = 0.7;
-}
-
-function toggleMusic() {
-  initAudio();
-  musicOn = !musicOn;
-  document.getElementById('music-btn').classList.toggle('active', musicOn);
-  document.getElementById('music-icon').textContent = musicOn ? '🎵' : '🔇';
-  if (musicOn) {
-    audio.play().catch(() => {});
-  } else {
-    audio.pause();
-  }
-}
-
-// Auto-start on first user interaction (browsers require a gesture for audio)
-function startMusicOnce() {
-  if (musicOn) return;
-  toggleMusic();
-}
-document.addEventListener('click',      startMusicOnce, { once: true });
-document.addEventListener('touchstart', startMusicOnce, { once: true });
-document.addEventListener('keydown',    startMusicOnce, { once: true });
-
-// ── PHOTO UPLOAD ───────────────────────────────
-function handlePhoto(inp) {
-  if (!inp.files[0]) return;
-  const r = new FileReader();
-  r.onload = e => {
-    const img = document.getElementById('photo-img');
-    img.src = e.target.result; img.classList.add('loaded');
-    document.getElementById('photo-ph').style.display = 'none';
-    try { localStorage.setItem('gradPhoto', e.target.result); } catch(_) {}
-    showToast('📷 Photo added beautifully!');
-  };
-  r.readAsDataURL(inp.files[0]);
-}
-try { const sp = localStorage.getItem('gradPhoto'); if (sp) { document.getElementById('photo-img').src = sp; document.getElementById('photo-img').classList.add('loaded'); document.getElementById('photo-ph').style.display = 'none'; } } catch(_) {}
-
-// ── NAME ──────────────────────────────────────
-const nameEl = document.getElementById('grad-name');
-try { const sn = localStorage.getItem('gradName'); if (sn) nameEl.textContent = sn; } catch(_) {}
-nameEl.addEventListener('click', () => {
-  const n = prompt('Enter their name:', nameEl.textContent.trim());
-  if (n && n.trim()) { nameEl.textContent = n.trim(); try { localStorage.setItem('gradName', n.trim()); } catch(_) {} showToast('✨ Name updated!'); }
-});
-
-// ── TYPEWRITER ─────────────────────────────────
-const msgEl = document.getElementById('hero-message');
-const fullMsg = "Watching you achieve this milestone fills my heart with so much admiration and pride. This is just the beginning of something beautiful.";
-let twIdx = 0;
-function typeWriter() {
-  if (twIdx <= fullMsg.length) {
-    msgEl.innerHTML = fullMsg.substring(0, twIdx) + (twIdx < fullMsg.length ? '<span class="tw-cursor">|</span>' : '');
-    twIdx++; setTimeout(typeWriter, 28 + Math.random() * 22);
-  }
-}
-setTimeout(typeWriter, 1900);
-
-// ── REPLY FEATURE ─────────────────────────────
-(function() {
-  var saved = '';
-  try { saved = localStorage.getItem('febeReply') || ''; } catch(_) {}
-  if (saved) showReplyDone(saved);
-
-  window.toggleReplyBox = function() {
-    var box = document.getElementById('reply-box');
-    var open = box.classList.toggle('open');
-    if (open) {
-      var ta = document.getElementById('reply-textarea');
-      try { ta.value = localStorage.getItem('febeReply') || ''; } catch(_) {}
-      setTimeout(() => ta.focus(), 320);
-    }
-  };
-
-  window.sendReply = function() {
-    var ta = document.getElementById('reply-textarea');
-    var msg = ta.value.trim();
-    if (!msg) { ta.focus(); return; }
-    try { localStorage.setItem('febeReply', msg); } catch(_) {}
-    document.getElementById('reply-box').classList.remove('open');
-    showReplyDone(msg);
-    showToast('💛 Your note was saved');
-  };
-
-  window.editReply = function() {
-    document.getElementById('reply-sent').classList.remove('show');
-    var box = document.getElementById('reply-box');
-    box.classList.add('open');
-    var ta = document.getElementById('reply-textarea');
-    try { ta.value = localStorage.getItem('febeReply') || ''; } catch(_) {}
-    setTimeout(() => ta.focus(), 320);
-  };
-
-  function showReplyDone(msg) {
-    document.getElementById('reply-sent-text').textContent = msg;
-    document.getElementById('reply-sent').classList.add('show');
-    document.getElementById('reply-box').classList.remove('open');
-  }
-})();
-
-// ── HEART MODE ────────────────────────────────
-let heartMode = false;
-const heartSymbols = ['💛','💕','🌸','✨','💫','🥰','🩷'];
-function toggleHeartMode() {
-  heartMode = !heartMode;
-  document.getElementById('heart-btn').classList.toggle('active', heartMode);
-  showToast(heartMode ? '💝 Tap anywhere for hearts!' : '💝 Heart mode off');
-}
-function spawnHearts(x, y) {
-  for (let i = 0; i < 3; i++) {
-    const h = document.createElement('div'); h.className = 'tap-heart';
-    h.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-    h.style.fontSize = (1.1 + Math.random()) + 'rem';
-    h.style.left = (x + (Math.random()-.5)*40) + 'px'; h.style.top = y + 'px';
-    h.style.animationDelay = (i * 0.08) + 's';
-    document.body.appendChild(h); setTimeout(() => h.remove(), 1300);
-  }
-}
-const skipSelectors = '.tab-btn,.float-btn,.burst-btn,.reply-toggle-btn,.reply-send-btn,.reply-cancel-btn,.reply-edit-btn,.ty-btn,.ty-act-btn,.photo-frame,textarea,input,button';
-document.addEventListener('click', e => { if (!heartMode || e.target.closest(skipSelectors)) return; spawnHearts(e.clientX, e.clientY); });
-document.addEventListener('touchstart', e => { if (!heartMode) return; Array.from(e.touches).forEach(t => spawnHearts(t.clientX, t.clientY)); }, { passive: true });
-
-// ── STARFIELD ─────────────────────────────────
-(() => {
-  const c = document.getElementById('stars-canvas'), ctx = c.getContext('2d'); let stars = [];
-  function rz() { c.width = window.innerWidth; c.height = window.innerHeight; stars = Array.from({length:200}, () => ({ x: Math.random()*c.width, y: Math.random()*c.height, r: Math.random()*1.1+.2, a: Math.random()*Math.PI*2, s: Math.random()*.006+.002 })); }
-  rz(); window.addEventListener('resize', rz);
-  (function draw() { ctx.clearRect(0,0,c.width,c.height); stars.forEach(s => { s.a+=s.s; const al = (Math.sin(s.a)+1)/2*.65+.1; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fillStyle=`rgba(232,201,122,${al})`; ctx.fill(); }); requestAnimationFrame(draw); })();
-})();
-
-// ── PETALS ────────────────────────────────────
-const petals = ['🌸','✨','💛','🌟','⭐','💫','🎀','🌼'];
-setInterval(() => {
-  const el = document.createElement('div'); el.className = 'petal';
-  el.textContent = petals[Math.floor(Math.random()*petals.length)];
-  el.style.left = Math.random()*100 + 'vw'; el.style.fontSize = (.7+Math.random()*.8) + 'rem';
-  const dur = 8 + Math.random()*8; el.style.animationDuration = dur+'s'; el.style.animationDelay = Math.random()*4+'s';
-  document.body.appendChild(el); setTimeout(() => el.remove(), (dur+5)*1000);
-}, 900);
-
-// ── CARDS REVEAL ──────────────────────────────
-const obs = new IntersectionObserver(entries => entries.forEach((e,i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i*150); obs.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll('.card').forEach(c => obs.observe(c));
-
-// ── CONFETTI ──────────────────────────────────
-const CC = document.getElementById('confetti-canvas'), cx = CC.getContext('2d');
-function szCC() { CC.width = window.innerWidth; CC.height = window.innerHeight; }
-szCC(); window.addEventListener('resize', szCC);
-let pieces = [], looping = false;
-const COLS = ['#c9a84c','#e8c97a','#f2c4c4','#fdf6ec','#d4828a','#fff','#f5e6b8','#b8d4f5'];
-function triggerConfetti() {
-  for (let i=0;i<240;i++) pieces.push({ x:Math.random()*CC.width, y:Math.random()*-CC.height*.5-10, w:6+Math.random()*8, h:3+Math.random()*5, color:COLS[Math.floor(Math.random()*COLS.length)], vx:(Math.random()-.5)*4, vy:2+Math.random()*4, rot:Math.random()*360, rotV:(Math.random()-.5)*8, alpha:1 });
-  if (!looping) { looping=true; (function tick() { cx.clearRect(0,0,CC.width,CC.height); pieces=pieces.filter(p=>p.alpha>.01); pieces.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.rot+=p.rotV; p.vy+=.08; if(p.y>CC.height*.8)p.alpha-=.02; cx.save(); cx.globalAlpha=p.alpha; cx.translate(p.x,p.y); cx.rotate(p.rot*Math.PI/180); cx.fillStyle=p.color; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore(); }); if(pieces.length)requestAnimationFrame(tick); else{looping=false;cx.clearRect(0,0,CC.width,CC.height);}})(); }
-  showToast('🥂 Wishing you the brightest future!');
-}
-
-// ── TAB SWITCH ────────────────────────────────
-function switchTab(tab) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('page-'+tab).classList.add('active');
-  document.getElementById('tab-'+tab).classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-// ─────────────────────────────────────────────
-// ══ ADVANCED ENVELOPE SYSTEM ══
-// ─────────────────────────────────────────────
-let envOpened = false;
-
-/* Burst particles from envelope center */
-function burstParticles(originEl) {
-  const rect = originEl.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2;
-  const cy = rect.top + rect.height / 2;
-  const colors = ['#e8c97a','#f2c4c4','#d4828a','#fdf6ec','#c9a84c'];
-  for (let i = 0; i < 18; i++) {
-    const p = document.createElement('div');
-    p.className = 'env-particle';
-    const angle = (i / 18) * Math.PI * 2;
-    const dist = 60 + Math.random() * 80;
-    const tx = Math.cos(angle) * dist + 'px';
-    const ty = Math.sin(angle) * dist + 'px';
-    const size = 3 + Math.random() * 5;
-    p.style.cssText = `
-      left: ${cx}px; top: ${cy}px;
-      width: ${size}px; height: ${size}px;
-      background: ${colors[Math.floor(Math.random() * colors.length)]};
-      --tx: ${tx}; --ty: ${ty};
-      animation-duration: ${0.6 + Math.random() * 0.5}s;
-      animation-delay: ${Math.random() * 0.2}s;
-    `;
-    document.body.appendChild(p);
-    setTimeout(() => p.remove(), 1200);
-  }
-}
-
-/* Floating sparkles after letter appears */
-function spawnEnvSparkles(originEl) {
-  const rect = originEl.getBoundingClientRect();
-  const sparkles = ['✨','💛','🌸','💕','⭐'];
-  for (let i = 0; i < 5; i++) {
-    setTimeout(() => {
-      const s = document.createElement('div');
-      s.className = 'env-sparkle';
-      s.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
-      s.style.left = (rect.left + Math.random() * rect.width) + 'px';
-      s.style.top = (rect.top + Math.random() * rect.height * 0.5) + 'px';
-      s.style.animationDuration = (1.2 + Math.random() * 0.8) + 's';
-      document.body.appendChild(s);
-      setTimeout(() => s.remove(), 2200);
-    }, i * 150);
-  }
-}
-
-/* Update letter preview content from saved message */
-function updateLetterPreview() {
-  const msg = (localStorage.getItem('tyMsg') || '').trim();
-  const from = (localStorage.getItem('tyFrom') || 'Rhandel').trim();
-  const to = document.getElementById('ty-to')?.value.trim() || 'Febe';
-
-  document.getElementById('env-to-name').textContent = to;
-  document.getElementById('env-letter-salutation').textContent = `Dear ${to},`;
-
-  // Show a preview snippet — only first 100 chars, clean
-  const preview = document.getElementById('env-letter-preview');
-  if (msg) {
-    const snippet = msg.length > 100 ? msg.substring(0, 100) + '…' : msg;
-    preview.textContent = snippet;
-  } else {
-    preview.textContent = 'Tap to open and read the message…';
-  }
-}
-
-function showEnvelope() {
-  envOpened = false;
-  const scene = document.getElementById('env-scene');
-  const wrapper = document.getElementById('env-wrapper');
-  const flap = document.getElementById('env-flap');
-  const letter = document.getElementById('env-letter');
-  const seal = document.getElementById('env-seal');
-  const hint = document.getElementById('env-hint');
-
-  scene.classList.add('show');
-  wrapper.classList.remove('is-opening', 'is-done');
-  flap.classList.remove('open');
-  letter.classList.remove('rising', 'settling', 'settled');
-  letter.style.opacity   = '0';
-  letter.style.transform = 'translateY(40px)';
-  letter.style.transition = 'none';
-  seal.style.opacity = '1';
-  seal.style.transform = 'translateX(-50%) scale(1)';
-  seal.style.transition = '';
-  hint.style.opacity = '1';
-
-  document.getElementById('ty-preview').classList.remove('visible');
-  document.getElementById('ty-input-section').style.display = 'none';
-
-  updateLetterPreview();
-}
-
-function revealEnvelope() {
-  if (envOpened) return;
-  envOpened = true;
-
-  const wrapper = document.getElementById('env-wrapper');
-  const flap    = document.getElementById('env-flap');
-  const letter  = document.getElementById('env-letter');
-  const seal    = document.getElementById('env-seal');
-  const envBox  = document.getElementById('env-box');
-
-  wrapper.classList.add('is-opening');
-
-  // Phase 1 (0ms): Gentle wobble / tilt
-  wrapper.style.transition = 'transform 0.3s ease';
-  wrapper.style.transform  = 'rotate(-2deg) scale(1.03)';
-
-  // Phase 2 (250ms): Straighten
-  setTimeout(() => {
-    wrapper.style.transform = 'rotate(0deg) scale(1.06)';
-  }, 250);
-
-  // Phase 3 (400ms): Seal fades & burst particles
-  setTimeout(() => {
-    seal.style.transition = 'transform 0.5s cubic-bezier(.34,1.56,.64,1), opacity 0.4s';
-    seal.style.transform  = 'translateX(-50%) scale(1.5) rotate(20deg)';
-    seal.style.opacity    = '0';
-    burstParticles(envBox);
-  }, 400);
-
-  // Phase 4 (550ms): Flap lifts open
-  setTimeout(() => {
-    flap.classList.add('open');
-  }, 550);
-
-  // Phase 5 (900ms): Card rises out of envelope opening
-  setTimeout(() => {
-    // Populate letter content before showing
-    const msg  = (document.getElementById('ty-msg').value || localStorage.getItem('tyMsg') || '').trim();
-    const to   = document.getElementById('ty-to')?.value.trim() || 'Febe';
-    document.getElementById('env-letter-salutation').textContent = `Dear ${to},`;
-    document.getElementById('env-letter-preview').textContent = msg
-      ? (msg.length > 120 ? msg.substring(0, 120) + '…' : msg)
-      : 'A heartfelt message is waiting for you…';
-
-    letter.classList.add('rising');
-    spawnEnvSparkles(envBox);
-  }, 900);
-
-  // Phase 6 (1800ms): Card settles downward + envelope returns to normal
-  setTimeout(() => {
-    wrapper.style.transition = 'transform 0.6s cubic-bezier(.16,1,.3,1)';
-    wrapper.style.transform  = 'scale(1)';
-    wrapper.classList.remove('is-opening');
-    wrapper.classList.add('is-done');
-    letter.classList.add('settling');
-  }, 1800);
-
-  // Phase 7 (2750ms): Card fades out, ty-preview fades in
-  setTimeout(() => {
-    letter.classList.add('settled');
-
-    const msg  = (document.getElementById('ty-msg').value || localStorage.getItem('tyMsg') || '').trim();
-    const from = (document.getElementById('ty-from').value || localStorage.getItem('tyFrom') || 'Rhandel').trim();
-
-    if (msg) {
-      document.getElementById('ty-preview-text').textContent = msg;
-      document.getElementById('ty-preview-from').textContent = from;
-      const wc = msg.trim().split(/\s+/).filter(Boolean).length;
-      document.getElementById('ty-preview-word-count').textContent = `${wc} word${wc !== 1 ? 's' : ''}`;
-      const previewEl = document.getElementById('ty-preview');
-      previewEl.classList.toggle('long-msg', msg.length > 200);
-      previewEl.classList.add('visible');
-    } else {
-      document.getElementById('ty-input-section').style.display = '';
-    }
-  }, 2750);
-
-  // Phase 8 (3400ms): Clean up letter element (after it's fully invisible)
-  setTimeout(() => {
-    letter.classList.remove('rising', 'settling', 'settled');
-    letter.style.opacity   = '0';
-    letter.style.transform = 'translateY(40px)';
-  }, 3400);
-}
-
-function reopenEnvelope() {
-  // Smooth re-seal animation
-  const wrapper = document.getElementById('env-wrapper');
-  const flap = document.getElementById('env-flap');
-  const letter = document.getElementById('env-letter');
-  const seal = document.getElementById('env-seal');
-  const preview = document.getElementById('ty-preview');
-
-  wrapper.classList.remove('is-done');
-  envOpened = false;
-
-  // Hide the preview first with a fade
-  if (preview.classList.contains('visible')) {
-    preview.style.transition = 'opacity 0.3s ease';
-    preview.style.opacity = '0';
-    setTimeout(() => {
-      preview.classList.remove('visible');
-      preview.style.transition = '';
-      preview.style.opacity = '';
-    }, 300);
-  }
-
-  // Re-close flap and reset letter card
-  flap.classList.remove('open');
-  letter.classList.remove('rising', 'settling', 'settled');
-  letter.style.opacity    = '0';
-  letter.style.transform  = 'translateY(40px)';
-  letter.style.transition = 'none';
-
-  setTimeout(() => {
-    seal.style.transition = 'transform 0.6s cubic-bezier(.34,1.56,.64,1), opacity 0.5s';
-    seal.style.transform = 'translateX(-50%) scale(1)';
-    seal.style.opacity = '1';
-    wrapper.style.transform = '';
-    document.getElementById('env-hint').style.opacity = '1';
-  }, 200);
-}
-
-// ── AUTO RESIZE TEXTAREA ──────────────────────
-function autoResizeTextarea() {
-  const ta = document.getElementById('ty-msg');
-  if (ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
-}
-
-// ── THANK YOU ─────────────────────────────────
-function saveMessage() {
-  const msg = document.getElementById('ty-msg').value.trim();
-  if (!msg) { showToast('✏ Please write your message first!'); return; }
-  const from = document.getElementById('ty-from').value.trim() || 'Rhandel';
-  try { localStorage.setItem('tyMsg', msg); localStorage.setItem('tyFrom', from); } catch(_) {}
-  document.getElementById('ty-input-section').style.display = 'none';
-  showEnvelope();
-  showToast('💌 Sealed with love!');
-}
-
-function editMessage() {
-  document.getElementById('ty-input-section').style.display = '';
-  document.getElementById('ty-preview').classList.remove('visible');
-  document.getElementById('env-scene').classList.remove('show');
-  envOpened = false;
-  setTimeout(autoResizeTextarea, 50);
-}
-
-function clearMessage() {
-  document.getElementById('ty-msg').value = '';
-  document.getElementById('ty-from').value = '';
-  document.getElementById('ty-preview').classList.remove('visible');
-  document.getElementById('ty-input-section').style.display = '';
-  document.getElementById('env-scene').classList.remove('show');
-  try { localStorage.removeItem('tyMsg'); localStorage.removeItem('tyFrom'); } catch(_) {}
-  envOpened = false;
-}
-
-// ── RESTORE SAVED MESSAGE ─────────────────────
-try {
-  const sm = localStorage.getItem('tyMsg'), sf = localStorage.getItem('tyFrom');
-  if (sm) {
-    document.getElementById('ty-msg').value = sm;
-    document.getElementById('ty-from').value = sf || '';
-    document.getElementById('ty-preview-text').textContent = sm;
-    document.getElementById('ty-preview-from').textContent = sf || 'Rhandel';
-    document.addEventListener('DOMContentLoaded', () => { showEnvelope(); autoResizeTextarea(); }, {once: true});
-  }
-} catch(_) {}
-
-// ── DOWNLOAD AS IMAGE (Canvas) ─────────────────
-function downloadMessage() {
-  const msg  = (document.getElementById('ty-msg').value || '').trim() || (localStorage.getItem('tyMsg') || '').trim();
-  const from = (document.getElementById('ty-from').value || '').trim() || localStorage.getItem('tyFrom') || 'Rhandel';
-  const to   = (document.getElementById('ty-to').value || 'Febe').trim();
-  if (!msg) { showToast('✏ Write your message first!'); return; }
-
-  const W=900, H=620, canvas=document.createElement('canvas');
-  canvas.width=W*2; canvas.height=H*2;
-  const ctx=canvas.getContext('2d'); ctx.scale(2,2);
-
-  const bg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,W*.8);
-  bg.addColorStop(0,'#0d1b2a'); bg.addColorStop(1,'#050e1a');
-  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-
-  const gw=ctx.createRadialGradient(W/2,H*.4,0,W/2,H*.4,240);
-  gw.addColorStop(0,'rgba(212,130,138,0.14)'); gw.addColorStop(1,'transparent');
-  ctx.fillStyle=gw; ctx.fillRect(0,0,W,H);
-
-  ctx.strokeStyle='rgba(201,168,76,0.35)'; ctx.lineWidth=1; ctx.strokeRect(30,30,W-60,H-60);
-  ctx.strokeStyle='rgba(212,130,138,0.2)'; ctx.strokeRect(44,44,W-88,H-88);
-
-  const tl=ctx.createLinearGradient(W*.25,0,W*.75,0);
-  tl.addColorStop(0,'transparent'); tl.addColorStop(.5,'rgba(212,130,138,0.65)'); tl.addColorStop(1,'transparent');
-  ctx.strokeStyle=tl; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(W*.25,68); ctx.lineTo(W*.75,68); ctx.stroke();
-
-  ctx.strokeStyle='rgba(201,168,76,0.55)'; ctx.lineWidth=1.5;
-  [[58,58,1,1],[W-58,58,-1,1],[58,H-58,1,-1],[W-58,H-58,-1,-1]].forEach(([x,y,dx,dy]) => { ctx.beginPath(); ctx.moveTo(x,y+dy*14); ctx.lineTo(x,y); ctx.lineTo(x+dx*14,y); ctx.stroke(); });
-
-  ctx.fillStyle='rgba(212,130,138,0.65)'; ctx.font='11px Georgia,serif'; ctx.textAlign='center';
-  ctx.fillText('✦  A HEARTFELT MESSAGE  ✦', W/2, 94);
-
-  ctx.fillStyle='rgba(232,201,122,0.6)'; ctx.font='italic 14px Georgia,serif';
-  ctx.fillText('To ' + to, W/2, 122);
-
-  const gl=ctx.createLinearGradient(W*.3,0,W*.7,0);
-  gl.addColorStop(0,'transparent'); gl.addColorStop(.5,'#c9a84c'); gl.addColorStop(1,'transparent');
-  ctx.fillStyle=gl; ctx.fillRect(W*.3,136,W*.4,1);
-
-  ctx.fillStyle='rgba(253,246,236,0.88)'; ctx.font='italic 17px Georgia,serif';
-  const mxW=W-180, words=msg.split(' ');
-  let line='', lines=[];
-  words.forEach(w => { const t=line+(line?' ':'')+w; if(ctx.measureText(t).width>mxW&&line){lines.push(line);line=w;}else line=t; });
-  if (line) lines.push(line);
-  let ly=176 + Math.max(0, (5-lines.length)*14);
-  lines.forEach(l => { ctx.fillText(l,W/2,ly); ly+=30; });
-
-  const rl=ctx.createLinearGradient(W*.35,0,W*.65,0);
-  rl.addColorStop(0,'transparent'); rl.addColorStop(.5,'rgba(212,130,138,0.6)'); rl.addColorStop(1,'transparent');
-  ctx.fillStyle=rl; ctx.fillRect(W*.35,ly+14,W*.3,1);
-
-  ctx.fillStyle='rgba(212,130,138,0.9)'; ctx.font='26px Georgia,serif';
-  ctx.fillText(from, W/2, ly+48);
-  ctx.fillStyle='rgba(253,246,236,0.3)'; ctx.font='10px Georgia,serif';
-  ctx.fillText('WITH LOVE', W/2, ly+66);
-
-  const bl=ctx.createLinearGradient(W*.25,0,W*.75,0);
-  bl.addColorStop(0,'transparent'); bl.addColorStop(.5,'rgba(201,168,76,0.4)'); bl.addColorStop(1,'transparent');
-  ctx.fillStyle=bl; ctx.fillRect(W*.25,H-68,W*.5,1);
-
-  canvas.toBlob(blob => {
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a'); a.href=url; a.download='my-thankyou-to-febe.png'; a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),2000);
-    showToast('📥 Image saved to your device!');
-  },'image/png');
-}
-
-// ── TOAST ─────────────────────────────────────
-let toastT;
-function showToast(msg) {
-  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
-  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),3200);
-}
-
-// ── AUTO START ────────────────────────────────
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    autoResizeTextarea();
-  }, 500);
-});
-
-// Auto-resize textarea on input
-const textareaEl = document.getElementById('ty-msg');
-if (textareaEl) { textareaEl.addEventListener('input', autoResizeTextarea); }
-
-// ═══════════════════════════════════════════════════════════════
-// THEATRICAL CURTAIN SYSTEM
-// ═══════════════════════════════════════════════════════════════
-(function() {
-
-  // ── Starfield on curtain canvas ──────────────
-  const cc = document.getElementById('curtain-canvas');
-  const cctx = cc.getContext('2d');
-  let cStars = [], curtainAnimId;
-
-  function resizeCurtainCanvas() {
-    cc.width  = window.innerWidth;
-    cc.height = window.innerHeight;
-    cStars = Array.from({ length: 180 }, () => ({
-      x: Math.random() * cc.width,
-      y: Math.random() * cc.height * 0.85,
-      r: Math.random() * 1.4 + 0.3,
-      a: Math.random() * Math.PI * 2,
-      s: Math.random() * 0.008 + 0.003,
-      twinkleOff: Math.random() * 0.5
-    }));
-  }
-  resizeCurtainCanvas();
-  window.addEventListener('resize', resizeCurtainCanvas);
-
-  function drawCurtainStars() {
-    cctx.clearRect(0, 0, cc.width, cc.height);
-    cStars.forEach(s => {
-      s.a += s.s;
-      const al = Math.max(0, (Math.sin(s.a) + 1) / 2 * 0.7 + 0.1 - s.twinkleOff);
-      cctx.beginPath();
-      cctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      // Alternate between gold and silver-white stars
-      cctx.fillStyle = s.r > 0.9
-        ? `rgba(232,201,122,${al})`
-        : `rgba(255,250,240,${al * 0.8})`;
-      cctx.fill();
-    });
-    curtainAnimId = requestAnimationFrame(drawCurtainStars);
-  }
-  drawCurtainStars();
-
-  // ── Floating gold particles around title ─────
-  function spawnCurtainParticles() {
-    const center = document.querySelector('.curtain-center');
-    if (!center) return;
-    const rect = center.getBoundingClientRect();
-    for (let i = 0; i < 22; i++) {
-      const p = document.createElement('div');
-      p.className = 'curtain-particle';
-      const size = 2 + Math.random() * 4;
-      p.style.cssText = `
-        width:${size}px; height:${size}px;
-        left:${rect.left + rect.width * 0.15 + Math.random() * rect.width * 0.7}px;
-        top:${rect.top + rect.height * 0.3 + Math.random() * rect.height * 0.4}px;
-        animation-duration:${2.5 + Math.random() * 3}s;
-        animation-delay:${Math.random() * 4}s;
-      `;
-      document.getElementById('curtain-stage').appendChild(p);
-    }
-  }
-  setTimeout(spawnCurtainParticles, 1200);
-
-  // ── Touch/hover ripple on curtain ────────────
-  const stage = document.getElementById('curtain-stage');
-  function spawnRipple(x, y) {
-    const r = document.createElement('div');
-    r.style.cssText = `
-      position:absolute; left:${x}px; top:${y}px;
-      width:4px; height:4px; border-radius:50%;
-      background:rgba(201,168,76,0.7);
-      transform:translate(-50%,-50%) scale(0);
-      pointer-events:none; z-index:30;
-      animation: rippleOut 0.9s ease-out forwards;
-    `;
-    // Inject ripple keyframe once
-    if (!document.getElementById('ripple-kf')) {
-      const st = document.createElement('style');
-      st.id = 'ripple-kf';
-      st.textContent = `@keyframes rippleOut {
-        0%   { transform:translate(-50%,-50%) scale(0); opacity:0.8; }
-        100% { transform:translate(-50%,-50%) scale(40); opacity:0; }
-      }`;
-      document.head.appendChild(st);
-    }
-    stage.appendChild(r);
-    setTimeout(() => r.remove(), 950);
-  }
-  stage.addEventListener('mousemove', e => {
-    if (Math.random() > 0.93) spawnRipple(e.clientX, e.clientY);
-  });
-  stage.addEventListener('touchmove', e => {
-    const t = e.touches[0];
-    spawnRipple(t.clientX, t.clientY);
-  }, { passive: true });
-
-  // ── Open curtain ─────────────────────────────
-  window.openCurtain = function() {
-    if (stage.classList.contains('opening') || stage.classList.contains('gone')) return;
-    stage.classList.add('opening');
-
-    // Start music on first interaction
-    startMusicOnce();
-
-    // Flash burst
-    const flash = document.getElementById('curtain-flash');
-    flash.classList.add('burst');
-    setTimeout(() => flash.classList.remove('burst'), 200);
-
-    // Shake effect
-    stage.style.animation = 'curtainShake 0.35s ease';
-    if (!document.getElementById('shake-kf')) {
-      const sk = document.createElement('style');
-      sk.id = 'shake-kf';
-      sk.textContent = `@keyframes curtainShake {
-        0%,100%{transform:translateX(0)}
-        20%{transform:translateX(-5px)}
-        40%{transform:translateX(5px)}
-        60%{transform:translateX(-3px)}
-        80%{transform:translateX(3px)}
-      }`;
-      document.head.appendChild(sk);
-    }
-
-    // Hide CTA
-    document.getElementById('curtain-cta').style.opacity = '0';
-    document.getElementById('curtain-cta').style.transition = 'opacity 0.3s';
-
-    // Open panels after tiny delay
-    setTimeout(() => {
-      document.getElementById('curtain-left').classList.add('open');
-      document.getElementById('curtain-right').classList.add('open');
-    }, 180);
-
-    // Burst gold confetti from center
-    setTimeout(() => burstCurtainConfetti(), 400);
-
-    // Remove curtain completely after animation
-    setTimeout(() => {
-      cancelAnimationFrame(curtainAnimId);
-      stage.classList.add('gone');
-      // Also trigger heart mode for delight
-      if (!heartMode) toggleHeartMode();
-    }, 2400);
-  };
-
-  // ── Gold confetti burst ───────────────────────
-  function burstCurtainConfetti() {
-    const CC2 = document.getElementById('confetti-canvas');
-    const cx2 = CC2.getContext('2d');
-    const cx  = window.innerWidth / 2;
-    const cy  = window.innerHeight * 0.38;
-    const cols = ['#e8c97a','#c9a84c','#f5e6b8','#f2c4c4','#d4828a','#fff','#ffd700'];
-    const burst = Array.from({ length: 160 }, () => {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 4 + Math.random() * 9;
-      return {
-        x: cx, y: cy,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 3,
-        w: 5 + Math.random() * 9,
-        h: 3 + Math.random() * 5,
-        color: cols[Math.floor(Math.random() * cols.length)],
-        rot: Math.random() * 360,
-        rotV: (Math.random() - 0.5) * 10,
-        alpha: 1
-      };
-    });
-    let bPieces = burst;
-    let bLoop = true;
-    (function bTick() {
-      cx2.clearRect(0, 0, CC2.width, CC2.height);
-      bPieces = bPieces.filter(p => p.alpha > 0.01);
-      bPieces.forEach(p => {
-        p.x += p.vx; p.y += p.vy;
-        p.vy += 0.22; p.vx *= 0.98;
-        p.rot += p.rotV;
-        if (p.y > CC2.height * 0.75) p.alpha -= 0.025;
-        cx2.save();
-        cx2.globalAlpha = p.alpha;
-        cx2.translate(p.x, p.y);
-        cx2.rotate(p.rot * Math.PI / 180);
-        cx2.fillStyle = p.color;
-        cx2.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        cx2.restore();
+/* ── Fill the page with the message ─────────────────────────────── */
+(function () {
+  const L = window.LOVE_LETTER;
+
+  function setField(el, value) {
+    const key = el.dataset.field;
+    if (key === 'letter') {
+      el.innerHTML = '';
+      String(value).split(/\n\s*\n/).forEach(par => {
+        const p = document.createElement('p');
+        p.textContent = par.trim();
+        if (p.textContent) el.appendChild(p);
       });
-      if (bPieces.length && bLoop) requestAnimationFrame(bTick);
-      else cx2.clearRect(0, 0, CC2.width, CC2.height);
-    })();
-    setTimeout(() => { bLoop = false; }, 3000);
+    } else {
+      el.textContent = value;
+    }
+  }
+  window.renderLetter = function (overrides) {
+    if (overrides) Object.assign(L, overrides);
+    document.querySelectorAll('[data-field]').forEach(el => {
+      if (L[el.dataset.field] !== undefined) setField(el, L[el.dataset.field]);
+    });
+    document.title = (L.heroTitle || 'For You') + ' ♡';
+  };
+  window.readLetterFromPage = function () {
+    const out = {};
+    document.querySelectorAll('[data-field][data-edit]').forEach(el => {
+      const key = el.dataset.field;
+      out[key] = key === 'letter'
+        ? Array.from(el.querySelectorAll('p')).map(p => p.innerText.trim()).filter(Boolean).join('\n\n') || el.innerText.trim()
+        : el.innerText.trim();
+    });
+    return out;
+  };
+  renderLetter();
+
+  /* Edit mode: add ?edit to the address */
+  if (new URLSearchParams(location.search).has('edit')) {
+    document.body.classList.add('editing');
+    document.querySelectorAll('[data-edit]').forEach(el => el.contentEditable = 'true');
+    document.getElementById('edit-save').onclick = async () => {
+      const data = readLetterFromPage();
+      if (window._fbSaveLetter) {
+        const ok = await window._fbSaveLetter(data);
+        alert(ok ? 'Saved! Your message is live ♡' : 'Could not save. Please check your connection and try again.');
+      } else {
+        alert('Saving is not available right now. Please try again in a moment.');
+      }
+    };
+    document.getElementById('edit-exit').onclick = () => {
+      location.href = location.pathname;
+    };
   }
 
-})();
+  /* Scroll reveal */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+  /* Falling petals */
+  const petals = document.getElementById('petals');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      if (document.hidden || petals.childElementCount > 18) return;
+      const p = document.createElement('span');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.setProperty('--drift', (Math.random() * 160 - 80) + 'px');
+      const s = 0.7 + Math.random() * 0.8;
+      p.style.width = 14 * s + 'px'; p.style.height = 12 * s + 'px';
+      p.style.animationDuration = 9 + Math.random() * 8 + 's';
+      p.addEventListener('animationend', () => p.remove());
+      petals.appendChild(p);
+    }, 900);
+  }
+
+  /* Music */
+  const btn = document.getElementById('music-btn');
+  const audio = new Audio("Married Life (from Up) - Michael Giacchino _ Cover by Jacob's Piano.mp3");
+  audio.loop = true; audio.volume = 0.6;
+  btn.onclick = () => {
+    if (audio.paused) { audio.play().then(() => { btn.classList.add('on'); btn.textContent = '♥'; }).catch(() => {}); }
+    else { audio.pause(); btn.classList.remove('on'); btn.textContent = '♪'; }
+  };
+})();
 </script>
 
-<!-- ═══ PHOTO GALLERY — Cloudinary + Firebase ═══ -->
+<!-- ── Photo upload & gallery (Cloudinary for images, Firebase for the list) ── -->
 <script>
-(function() {
-  // ── Cloudinary config ──────────────────────────────────────
+(function () {
   const CLOUD_NAME    = 'djtx0jagu';
   const UPLOAD_PRESET = 'grad_unsigned';
   const UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUD_NAME + '/image/upload';
+  const LOCAL_KEY     = 'galleryPhotosV2';
 
-  // galleryPhotos = [{ id, url, thumbUrl, name }]
-  // URLs come from Cloudinary; stored in Firebase Firestore
-  let galleryPhotos = [];
+  let photos = [];
   let lbIndex = 0;
 
-  // localStorage as instant local cache (stores URLs only — tiny!)
-  function loadLocal() {
-    try { const s = localStorage.getItem('galleryPhotosV2'); if (s) galleryPhotos = JSON.parse(s); } catch(_) {}
+  try { const s = localStorage.getItem(LOCAL_KEY); if (s) photos = JSON.parse(s) || []; } catch (_) {}
+  function saveLocal() { try { localStorage.setItem(LOCAL_KEY, JSON.stringify(photos)); } catch (_) {} }
+
+  const statusEl = document.getElementById('gallery-status');
+  function setStatus(text, isError) {
+    statusEl.textContent = text || '';
+    statusEl.classList.toggle('error', !!isError);
   }
-  function saveLocal() {
-    try { localStorage.setItem('galleryPhotosV2', JSON.stringify(galleryPhotos)); } catch(_) {}
-  }
 
-  // ── Sync badge ─────────────────────────────────────────────
-  window.setSyncBadge = function(state, text) {
-    const b = document.getElementById('gallery-sync-badge');
-    const t = document.getElementById('gallery-sync-text');
-    if (b) b.className = 'gallery-sync-badge ' + (state||'');
-    if (t && text !== undefined) t.textContent = text;
-  };
+  function tiltFor(i) { return ((i * 37) % 7 - 3) * 0.8 + 'deg'; }
+  function thumbOf(url) { return url.replace('/upload/', '/upload/c_fill,w_600,h_600,q_auto,f_auto/'); }
 
-  // ── Render grid ────────────────────────────────────────────
-  window._renderGallery = function(photos) {
-    if (photos) galleryPhotos = photos;
-    const grid  = document.getElementById('gallery-grid');
-    const empty = document.getElementById('gallery-empty');
-    const count = document.getElementById('gallery-count');
-    if (!grid) return;
-    grid.innerHTML = '';
-    const n = galleryPhotos.length;
-    if (n === 0) { empty.style.display='block'; count.textContent='📷  No photos yet'; return; }
-    empty.style.display = 'none';
-    count.innerHTML = '📷 &nbsp; ' + n + ' photo' + (n!==1?'s':'');
+  window._renderGallery = function (list) {
+    if (list) photos = list;
+    const grid = document.getElementById('gallery-grid');
+    grid.querySelectorAll('.polaroid:not(.uploading)').forEach(n => n.remove());
+    document.getElementById('gallery-empty').style.display =
+      photos.length || grid.querySelector('.uploading') ? 'none' : 'block';
 
-    galleryPhotos.forEach((photo, i) => {
-      const item = document.createElement('div');
-      item.className = 'gallery-item';
-      item.style.animationDelay = Math.min(i*0.07, 0.5) + 's';
+    photos.forEach((photo, i) => {
+      const card = document.createElement('figure');
+      card.className = 'polaroid';
+      card.style.setProperty('--tilt', tiltFor(i));
+      card.style.animationDelay = Math.min(i * 0.05, 0.5) + 's';
 
       const img = document.createElement('img');
-      // Use Cloudinary thumb transform for grid (fast load), full URL in lightbox
-      img.src = photo.thumbUrl || photo.url;
-      img.alt = photo.name || ('Photo ' + (i+1));
+      img.src = photo.url ? thumbOf(photo.url) : photo.thumbUrl;
+      img.alt = photo.name || 'Our memory';
       img.loading = 'lazy';
 
-      const cap = document.createElement('div');
-      cap.className = 'gallery-item-caption';
-      cap.textContent = photo.name || ('Photo ' + (i+1));
+      const cap = document.createElement('figcaption');
+      cap.className = 'cap';
+      const nm = photo.name || '';
+      cap.textContent = /^(img|dsc|pxl|photo|image|screenshot|whatsapp|fb_img|\d)/i.test(nm) ? '' : nm;
 
       const del = document.createElement('button');
-      del.className = 'gallery-delete-btn'; del.title = 'Remove photo'; del.textContent = '✕';
-      del.onclick = (e) => {
+      del.className = 'del'; del.title = 'Remove photo'; del.textContent = '✕';
+      del.onclick = e => {
         e.stopPropagation();
-        const id = photo.id;
-        galleryPhotos = galleryPhotos.filter(p => p.id !== id);
+        if (!confirm('Remove this photo from the gallery?')) return;
+        photos = photos.filter(p => p.id !== photo.id);
         saveLocal(); window._renderGallery();
-        if (window._fbDeleteGalleryPhoto) window._fbDeleteGalleryPhoto(id);
-        showToast && showToast('🗑 Photo removed');
+        if (window._fbDeleteGalleryPhoto) window._fbDeleteGalleryPhoto(photo.id);
       };
 
-      item.appendChild(img); item.appendChild(cap); item.appendChild(del);
-      item.addEventListener('click', () => openLightbox(i));
-      grid.appendChild(item);
+      card.append(img, cap, del);
+      card.addEventListener('click', () => openLightbox(i));
+      grid.appendChild(card);
     });
   };
 
-  // ── Compress image before upload ──────────────────────────
-  // Resizes to max 2000px on the longest side, JPEG at 85% quality.
-  // Keeps file well under Cloudinary's 10 MB unsigned limit.
-  function compressForUpload(file) {
-    return new Promise((resolve) => {
-      const MAX_PX = 2000;
-      const QUALITY = 0.85;
-      // If already small enough, skip compression
-      if (file.size < 3 * 1024 * 1024) { resolve(file); return; }
+  /* Resize big photos before upload (max 2000px, JPEG 85%) */
+  function compress(file) {
+    return new Promise(resolve => {
+      if (file.size < 3 * 1024 * 1024) return resolve(file);
       const img = new Image();
-      const blobUrl = URL.createObjectURL(file);
+      const url = URL.createObjectURL(file);
       img.onload = () => {
-        URL.revokeObjectURL(blobUrl);
-        let w = img.naturalWidth, h = img.naturalHeight;
-        if (w <= MAX_PX && h <= MAX_PX) { resolve(file); return; }
-        if (w > h) { h = Math.round(h * MAX_PX / w); w = MAX_PX; }
-        else       { w = Math.round(w * MAX_PX / h); h = MAX_PX; }
-        const canvas = document.createElement('canvas');
-        canvas.width = w; canvas.height = h;
-        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-        canvas.toBlob((blob) => {
-          resolve(new File([blob], file.name.replace(/\.[^/.]+$/, '.jpg'), { type: 'image/jpeg' }));
-        }, 'image/jpeg', QUALITY);
+        URL.revokeObjectURL(url);
+        let w = img.naturalWidth, h = img.naturalHeight, MAX = 2000;
+        if (w <= MAX && h <= MAX) return resolve(file);
+        if (w > h) { h = Math.round(h * MAX / w); w = MAX; } else { w = Math.round(w * MAX / h); h = MAX; }
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        c.toBlob(b => resolve(new File([b], file.name.replace(/\.[^/.]+$/, '.jpg'), { type: 'image/jpeg' })), 'image/jpeg', 0.85);
       };
-      img.onerror = () => { URL.revokeObjectURL(blobUrl); resolve(file); };
-      img.src = blobUrl;
+      img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
     });
   }
 
-  // ── Upload to Cloudinary ───────────────────────────────────
-  window.handleGalleryUpload = function(inp) {
-    if (!inp.files || !inp.files.length) return;
-    const files = Array.from(inp.files); inp.value = '';
-    const total = files.length;
-    let done = 0;
-    const newPhotos = [];
+  function addPlaceholder(id) {
+    const grid = document.getElementById('gallery-grid');
+    document.getElementById('gallery-empty').style.display = 'none';
+    const card = document.createElement('div');
+    card.className = 'polaroid uploading'; card.id = id;
+    card.innerHTML = '<div class="ph">0%</div><div class="cap">uploading…</div>';
+    grid.insertBefore(card, grid.firstChild);
+  }
 
-    setSyncBadge('uploading', 'Uploading 0 of ' + total + '…');
+  document.getElementById('gallery-input').addEventListener('change', function () {
+    const files = Array.from(this.files || []); this.value = '';
+    if (!files.length) return;
+    let done = 0, failed = 0;
+    const total = files.length;
+    setStatus('Uploading 0 of ' + total + '…');
 
     files.forEach(async (file, idx) => {
-      // Show a placeholder card while uploading
-      const placeholderId = 'ph_' + Date.now() + '_' + idx;
-      addPlaceholder(placeholderId, file.name);
-
-      // Compress large files before upload
-      const uploadFile = await compressForUpload(file);
-
+      const phId = 'ph_' + Date.now() + '_' + idx;
+      addPlaceholder(phId);
       const fd = new FormData();
-      fd.append('file', uploadFile);
+      fd.append('file', await compress(file));
       fd.append('upload_preset', UPLOAD_PRESET);
       fd.append('folder', 'graduation');
 
       const xhr = new XMLHttpRequest();
       xhr.open('POST', UPLOAD_URL);
-
-      xhr.upload.onprogress = (e) => {
-        if (e.lengthComputable) {
-          const pct = Math.round(e.loaded / e.total * 100);
-          updatePlaceholder(placeholderId, pct);
-        }
+      xhr.upload.onprogress = e => {
+        const ph = document.querySelector('#' + phId + ' .ph');
+        if (ph && e.lengthComputable) ph.textContent = Math.round(e.loaded / e.total * 100) + '%';
       };
-
+      const finish = () => {
+        document.getElementById(phId)?.remove();
+        done++;
+        if (done < total) { setStatus('Uploading ' + done + ' of ' + total + '…'); return; }
+        saveLocal();
+        window._renderGallery();
+        if (window._fbSaveGalleryPhotos) window._fbSaveGalleryPhotos(photos);
+        if (failed) setStatus(failed + ' photo' + (failed > 1 ? 's' : '') + ' could not upload. Please try again.', true);
+        else { setStatus('Saved ♡'); setTimeout(() => setStatus(''), 3000); }
+      };
       xhr.onload = () => {
-        removePlaceholder(placeholderId);
         if (xhr.status === 200) {
           const res = JSON.parse(xhr.responseText);
-          // Cloudinary transformation URLs:
-          // thumb = auto crop 560×315 (16:9), webp, quality auto
-          const thumbUrl = res.secure_url.replace('/upload/', '/upload/c_fill,w_560,h_315,q_auto,f_webp/');
-          const photo = {
+          photos.push({
             id: res.public_id.replace(/\//g, '_'),
             url: res.secure_url,
-            thumbUrl: thumbUrl,
-            name: file.name.replace(/\.[^/.]+$/, '')
-          };
-          newPhotos.push(photo);
-          galleryPhotos.push(photo);
-          done++;
-          setSyncBadge('uploading', 'Uploading ' + done + ' of ' + total + '…');
+            thumbUrl: thumbOf(res.secure_url),
+            name: ''
+          });
           window._renderGallery();
-          if (done === total) {
-            saveLocal();
-            if (window._fbSaveGalleryPhotos) window._fbSaveGalleryPhotos(galleryPhotos);
-            showToast && showToast('📸 ' + total + ' photo' + (total>1?'s':'') + ' uploaded!');
-            setSyncBadge('synced', 'Saved to cloud ✓');
-            setTimeout(() => setSyncBadge('', 'Ready'), 3000);
-          }
         } else {
-          done++;
-          setSyncBadge('error', 'Upload failed — check preset settings');
-          console.error('Cloudinary error:', xhr.responseText);
+          failed++; console.error('Cloudinary error:', xhr.responseText);
         }
+        finish();
       };
-
-      xhr.onerror = () => {
-        removePlaceholder(placeholderId);
-        done++;
-        setSyncBadge('error', 'Network error — try again');
-      };
-
+      xhr.onerror = () => { failed++; finish(); };
       xhr.send(fd);
     });
-  };
+  });
 
-  // ── Placeholder card during upload ─────────────────────────
-  function addPlaceholder(id, name) {
-    const grid = document.getElementById('gallery-grid');
-    const empty = document.getElementById('gallery-empty');
-    if (empty) empty.style.display = 'none';
-    const item = document.createElement('div');
-    item.className = 'gallery-item'; item.id = 'ph_' + id;
-    item.innerHTML =
-      '<div class="gallery-item-uploading">' +
-        '<div class="gallery-progress-bar-wrap"><div class="gallery-progress-bar" id="pb_' + id + '"></div></div>' +
-        '<div class="gallery-progress-label" id="pl_' + id + '">Uploading…</div>' +
-      '</div>';
-    grid.insertBefore(item, grid.firstChild);
-  }
-  function updatePlaceholder(id, pct) {
-    const bar   = document.getElementById('pb_' + id);
-    const label = document.getElementById('pl_' + id);
-    if (bar)   bar.style.width = pct + '%';
-    if (label) label.textContent = pct + '%';
-  }
-  function removePlaceholder(id) {
-    const el = document.getElementById('ph_' + id);
-    if (el) el.remove();
-  }
-
-  // ── Lightbox ───────────────────────────────────────────────
-  function openLightbox(i) {
-    lbIndex = i; updateLb();
-    document.getElementById('gallery-lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  window.closeLightbox = function() {
-    document.getElementById('gallery-lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-  };
-  window.lbNav = function(dir) {
-    if (!galleryPhotos.length) return;
-    lbIndex = (lbIndex + dir + galleryPhotos.length) % galleryPhotos.length;
-    updateLb();
-  };
+  /* Lightbox */
+  function openLightbox(i) { lbIndex = i; updateLb(); document.getElementById('lightbox').classList.add('open'); document.body.style.overflow = 'hidden'; }
+  window.closeLightbox = function () { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; };
+  window.lbNav = function (d) { if (!photos.length) return; lbIndex = (lbIndex + d + photos.length) % photos.length; updateLb(); };
   function updateLb() {
-    const p = galleryPhotos[lbIndex]; if (!p) return;
-    const el = document.getElementById('lb-img');
-    el.style.animation = 'none'; el.offsetHeight; el.style.animation = '';
-    // Full-res URL for lightbox
-    el.src = p.url; el.alt = p.name || '';
-    document.getElementById('lb-counter').textContent = (lbIndex+1) + '  of  ' + galleryPhotos.length;
+    const p = photos[lbIndex]; if (!p) return;
+    document.getElementById('lb-img').src = p.url;
+    document.getElementById('lb-count').textContent = (lbIndex + 1) + ' / ' + photos.length;
   }
-  document.getElementById('gallery-lightbox').addEventListener('click', function(e) {
-    if (e.target === this) closeLightbox();
-  });
+  document.getElementById('lightbox').addEventListener('click', function (e) { if (e.target === this) closeLightbox(); });
   document.addEventListener('keydown', e => {
-    if (!document.getElementById('gallery-lightbox').classList.contains('open')) return;
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
     if (e.key === 'ArrowRight') lbNav(1);
-    if (e.key === 'ArrowLeft')  lbNav(-1);
-    if (e.key === 'Escape')     closeLightbox();
+    if (e.key === 'ArrowLeft') lbNav(-1);
+    if (e.key === 'Escape') closeLightbox();
   });
 
-  // ── Boot ───────────────────────────────────────────────────
-  loadLocal();
   window._renderGallery();
 })();
 </script>
 
-<!-- ============================================================
-     FIREBASE — Persistent cross-device storage
-     Hooks into the existing photo, name, reply & message inputs.
-     No UI changes — everything works exactly as before, but data
-     now syncs across all devices instead of staying local.
-
-     SETUP: Replace every YOUR_* below with your Firebase config.
-     (Firebase Console → Project Settings → Your apps → <>)
-     ============================================================ -->
+<!-- ── Firebase: keeps photos and the edited letter in sync across devices ── -->
 <script type="module">
-import { initializeApp }
-  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import {
-  getFirestore, doc, getDoc, setDoc, onSnapshot
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-
-// ── PASTE YOUR FIREBASE CONFIG HERE ──────────────────────────
 const firebaseConfig = {
- apiKey: "AIzaSyAP-xPRKDDNDLEjK2dPwkJBG5qiSrtN2_M",
-authDomain: "febe-grad.firebaseapp.com",
-projectId: "febe-grad",
-storageBucket: "febe-grad.firebasestorage.app",
-messagingSenderId: "57243133649",
-appId: "1:57243133649:web:239617e92e919c80a607f0"
+  apiKey: "AIzaSyAP-xPRKDDNDLEjK2dPwkJBG5qiSrtN2_M",
+  authDomain: "febe-grad.firebaseapp.com",
+  projectId: "febe-grad",
+  storageBucket: "febe-grad.firebasestorage.app",
+  messagingSenderId: "57243133649",
+  appId: "1:57243133649:web:239617e92e919c80a607f0"
 };
-// ─────────────────────────────────────────────────────────────
 
-const app = initializeApp(firebaseConfig);
-const db  = getFirestore(app);
-
-// All site data lives in one Firestore document: "site/data"
+const db = getFirestore(initializeApp(firebaseConfig));
 const SITE_DOC = doc(db, "site", "data");
+const editing = new URLSearchParams(location.search).has("edit");
 
-// ── Helpers ───────────────────────────────────────────────────
-async function fbGet(field) {
-  try {
-    const snap = await getDoc(SITE_DOC);
-    return snap.exists() ? snap.data()[field] : null;
-  } catch { return null; }
-}
 async function fbSet(fields) {
-  try { await setDoc(SITE_DOC, fields, { merge: true }); } catch(e) { console.warn("Firebase write failed:", e); }
+  try { await setDoc(SITE_DOC, fields, { merge: true }); return true; }
+  catch (e) { console.warn("Firebase write failed:", e); return false; }
 }
 
-// ── 1. PHOTO (base64 → Firestore, no Storage needed) ─────────
-// Compress image to max 300×300 then save base64 directly in Firestore
-function compressImage(file, maxSize) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = e => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        let w = img.width, h = img.height;
-        if (w > h && w > maxSize) { h = h * maxSize / w; w = maxSize; }
-        else if (h > maxSize) { w = w * maxSize / h; h = maxSize; }
-        canvas.width = w; canvas.height = h;
-        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL("image/jpeg", 0.75));
-      };
-      img.onerror = reject;
-      img.src = e.target.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-const _origHandlePhoto = window.handlePhoto;
-window.handlePhoto = async function(inp) {
-  // Run the original (shows image instantly, saves base64 to localStorage)
-  _origHandlePhoto && _origHandlePhoto(inp);
-
-  const file = inp.files[0];
-  if (!file) return;
-  try {
-    const base64 = await compressImage(file, 300);
-    await fbSet({ gradPhoto: base64 });
-  } catch(e) { console.warn("Photo save failed:", e); }
-};
-
-// On load: restore photo from Firebase (overrides localStorage if available)
-(async () => {
-  const url = await fbGet("gradPhoto");
-  if (url) {
-    const img = document.getElementById("photo-img");
-    const ph  = document.getElementById("photo-ph");
-    if (img) { img.src = url; img.classList.add("loaded"); }
-    if (ph)  ph.style.display = "none";
-  }
-})();
-
-// ── 2. GRADUATE NAME ─────────────────────────────────────────
-// Patch the name click handler to also persist to Firebase
-const nameEl = document.getElementById("grad-name");
-if (nameEl) {
-  const _origClick = nameEl.onclick;
-  nameEl.onclick = null;
-  nameEl.addEventListener("click", async () => {
-    const n = prompt("Enter their name:", nameEl.textContent.trim());
-    if (n && n.trim()) {
-      nameEl.textContent = n.trim();
-      try { localStorage.setItem("gradName", n.trim()); } catch(_) {}
-      showToast && showToast("✨ Name updated!");
-      await fbSet({ gradName: n.trim() });
-    }
-  });
-
-  (async () => {
-    const fbName = await fbGet("gradName");
-    if (fbName) {
-      nameEl.textContent = fbName;
-      try { localStorage.setItem("gradName", fbName); } catch(_) {}
-    }
-  })();
-}
-
-// ── 3. REPLY NOTE ────────────────────────────────────────────
-// Wrap sendReply() to also save to Firebase
-const _origSendReply = window.sendReply;
-window.sendReply = async function() {
-  _origSendReply && _origSendReply();
-  const msg = document.getElementById("reply-textarea")?.value.trim();
-  if (msg) await fbSet({ febeReply: msg });
-};
-
-(async () => {
-  const fbReply = await fbGet("febeReply");
-  if (fbReply) {
-    try { localStorage.setItem("febeReply", fbReply); } catch(_) {}
-    // Trigger the existing UI restore
-    const ta = document.getElementById("reply-textarea");
-    if (ta) ta.value = fbReply;
-  }
-})();
-
-// ── 4. THANK YOU MESSAGE ─────────────────────────────────────
-// Wrap saveMessage() to also persist to Firebase
-const _origSaveMessage = window.saveMessage;
-window.saveMessage = async function() {
-  _origSaveMessage && _origSaveMessage();
-  const msg  = document.getElementById("ty-msg")?.value.trim();
-  const from = document.getElementById("ty-from")?.value.trim() || "Rhandel";
-  if (msg) await fbSet({ tyMsg: msg, tyFrom: from });
-};
-
-// Wrap clearMessage() to also clear from Firebase
-const _origClearMessage = window.clearMessage;
-window.clearMessage = async function() {
-  _origClearMessage && _origClearMessage();
-  await fbSet({ tyMsg: "", tyFrom: "" });
-};
-
-(async () => {
-  const [fbMsg, fbFrom] = await Promise.all([fbGet("tyMsg"), fbGet("tyFrom")]);
-  if (fbMsg) {
-    try {
-      localStorage.setItem("tyMsg",  fbMsg);
-      localStorage.setItem("tyFrom", fbFrom || "Rhandel");
-    } catch(_) {}
-    const msgEl  = document.getElementById("ty-msg");
-    const fromEl = document.getElementById("ty-from");
-    if (msgEl)  msgEl.value  = fbMsg;
-    if (fromEl) fromEl.value = fbFrom || "Rhandel";
-  }
-})();
-
-// ── 5. REAL-TIME SYNC ────────────────────────────────────────
-// Any change saved by another device/browser updates this page live
-onSnapshot(SITE_DOC, (snap) => {
-  if (!snap.exists()) return;
-  const d = snap.data();
-
-  // Photo
-  if (d.gradPhoto) {
-    const img = document.getElementById("photo-img");
-    const ph  = document.getElementById("photo-ph");
-    if (img && img.src !== d.gradPhoto) {
-      img.src = d.gradPhoto; img.classList.add("loaded");
-      if (ph) ph.style.display = "none";
-    }
-  }
-
-  // Name
-  const nameEl2 = document.getElementById("grad-name");
-  if (nameEl2 && d.gradName && nameEl2.textContent !== d.gradName)
-    nameEl2.textContent = d.gradName;
-
-  // Thank you message (only update the hidden localStorage copy;
-  // don't interrupt the user if they're currently typing)
-  if (d.tyMsg) {
-    try { localStorage.setItem("tyMsg", d.tyMsg); } catch(_) {}
-    if (d.tyFrom) try { localStorage.setItem("tyFrom", d.tyFrom); } catch(_) {}
-  }
-
-  // Gallery — real-time sync of Cloudinary URLs across all devices
-  if (d.galleryPhotosV2 && Array.isArray(d.galleryPhotosV2)) {
-    try { localStorage.setItem("galleryPhotosV2", JSON.stringify(d.galleryPhotosV2)); } catch(_) {}
-    if (window._renderGallery) window._renderGallery(d.galleryPhotosV2);
-    window.setSyncBadge && window.setSyncBadge("synced", "Synced ✓");
-    setTimeout(() => window.setSyncBadge && window.setSyncBadge("", ""), 2500);
-  }
-});
-
-// ── GALLERY: save/delete Cloudinary URLs in Firestore ────────────────────
-window._fbSaveGalleryPhotos = async function(photos) {
-  // Store only URLs + metadata — tiny, no base64!
-  await fbSet({ galleryPhotosV2: photos });
-};
-
-window._fbDeleteGalleryPhoto = async function(id) {
+window._fbSaveGalleryPhotos = photos => fbSet({ galleryPhotosV2: photos });
+window._fbDeleteGalleryPhoto = async id => {
   const snap = await getDoc(SITE_DOC);
-  if (!snap.exists()) return;
-  const current = snap.data().galleryPhotosV2 || [];
+  const current = (snap.exists() && snap.data().galleryPhotosV2) || [];
   await fbSet({ galleryPhotosV2: current.filter(p => p.id !== id) });
 };
+window._fbSaveLetter = data => fbSet({ loveLetter: data });
 
-// On load: pull gallery from Firebase (fast — just URLs, no base64)
-(async () => {
-  const fbPhotos = await fbGet("galleryPhotosV2");
-  if (fbPhotos && Array.isArray(fbPhotos) && fbPhotos.length > 0) {
-    try { localStorage.setItem("galleryPhotosV2", JSON.stringify(fbPhotos)); } catch(_) {}
-    if (window._renderGallery) window._renderGallery(fbPhotos);
-    window.setSyncBadge && window.setSyncBadge("synced", "Synced ✓");
-    setTimeout(() => window.setSyncBadge && window.setSyncBadge("", ""), 2000);
+onSnapshot(SITE_DOC, snap => {
+  if (!snap.exists()) return;
+  const d = snap.data();
+  if (Array.isArray(d.galleryPhotosV2)) {
+    try { localStorage.setItem("galleryPhotosV2", JSON.stringify(d.galleryPhotosV2)); } catch (_) {}
+    window._renderGallery && window._renderGallery(d.galleryPhotosV2);
   }
-})();
+  // Don't overwrite text while you're typing in edit mode
+  if (d.loveLetter && typeof d.loveLetter === "object" && !(editing && document.activeElement?.isContentEditable)) {
+    window.renderLetter && window.renderLetter(d.loveLetter);
+  }
+});
 </script>
 </body>
 </html>
