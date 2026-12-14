@@ -257,14 +257,54 @@
     footer { text-align: center; padding: 60px 20px 80px; color: var(--ink-soft); }
     footer .script { font-size: 2rem; color: var(--wine); }
 
-    /* Music toggle */
-    .music {
-      position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 40;
-      width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
-      background: #fffdf9; color: var(--wine); font-size: 18px; box-shadow: var(--shadow);
+    /* ── NOW PLAYING (record player) ── */
+    .player {
+      position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+      display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px;
+      background: rgba(255,253,249,0.96); border: none; border-radius: 999px; cursor: pointer;
+      box-shadow: var(--shadow); font: inherit; text-align: left; color: var(--ink);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
     }
-    .music.on { animation: beat 1.4s ease-in-out infinite; }
-    @keyframes beat { 15% { transform: scale(1.1); } 30% { transform: scale(1); } }
+    .record {
+      width: 48px; height: 48px; flex: none; border-radius: 50%; position: relative;
+      background: repeating-radial-gradient(circle, #222 0 2px, #2e2e2e 2px 4px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      animation: spin 3.2s linear infinite; animation-play-state: paused;
+    }
+    .record::after {
+      content: ''; position: absolute; inset: 31%; border-radius: 50%;
+      background: radial-gradient(circle, #fffdf9 0 2px, var(--rose) 3px);
+    }
+    .player.on .record { animation-play-state: running; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .player-text { display: flex; flex-direction: column; min-width: 0; }
+    .player-title { font-family: 'Pinyon Script', cursive; font-size: 1.55rem; color: var(--wine); line-height: 1; }
+    .player-sub { font-size: 0.82rem; font-style: italic; color: var(--ink-soft); white-space: nowrap; }
+    .player-bar { height: 3px; border-radius: 2px; background: #f1d9dc; margin-top: 6px; overflow: hidden; }
+    .player-bar i { display: block; height: 100%; width: 0; background: var(--wine); transition: width 0.4s linear; }
+    .player-icon { width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--wine); color: #fff4f2; display: grid; place-items: center; font-size: 11px; }
+
+    /* ── LITTLE THINGS I ADMIRE (flip cards) ── */
+    .admire { text-align: center; }
+    .admire h2 { font-size: clamp(2.6rem, 9vw, 4rem); color: var(--wine); line-height: 1.05; margin-bottom: 10px; }
+    .admire .note { font-style: italic; color: var(--ink-soft); font-size: clamp(1.1rem, 3.4vw, 1.3rem); margin-bottom: 30px; }
+    .flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 720px; margin: 0 auto; }
+    .flip { aspect-ratio: 1 / 1.05; perspective: 900px; cursor: pointer; background: none; border: none; padding: 0; font: inherit; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.7s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
+    .flip.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; border-radius: 14px; display: grid; place-items: center; padding: 16px;
+      -webkit-backface-visibility: hidden; backface-visibility: hidden;
+      box-shadow: 0 8px 20px rgba(92,40,48,0.12);
+    }
+    .flip-front { background: linear-gradient(145deg, #f7dcdc, #f1c9cf); color: var(--wine); }
+    .flip-front span { font-size: 2.2rem; line-height: 1; }
+    .flip-front small { display: block; margin-top: 10px; font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; }
+    .flip-back {
+      background: #fffdf9; border: 1px solid rgba(201,112,125,0.3); transform: rotateY(180deg);
+      font-size: clamp(1rem, 3.2vw, 1.15rem); line-height: 1.4; color: var(--ink); overflow-wrap: anywhere;
+    }
+    body.editing .flip .flip-inner { transform: rotateY(180deg); }
 
     /* Edit mode (open the page with ?edit at the end of the address) */
     .edit-bar {
@@ -287,6 +327,12 @@
       .letter .greeting { font-size: 2.1rem; margin-bottom: 12px; }
       .congrats-card { padding: 40px 20px; }
       .bouquet-frame { max-width: 320px; }
+      .flip-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .flip-face { padding: 12px; }
+      .player { right: 10px; padding: 6px 12px 6px 6px; gap: 10px; }
+      .record { width: 42px; height: 42px; }
+      .player-title { font-size: 1.35rem; }
+      .player-sub { font-size: 0.75rem; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
       .polaroid { padding: 7px 7px 30px; }
       .polaroid .cap { font-size: 1.05rem; bottom: 6px; left: 7px; right: 7px; }
@@ -294,13 +340,14 @@
       .btn { padding: 14px 28px; }
       .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; }
       .lightbox img { max-height: 74vh; border-width: 6px; }
-      footer { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+      footer { padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
       .edit-bar { font-size: 0.85rem; padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
     }
     button, .polaroid { -webkit-tap-highlight-color: transparent; }
 
     @media (prefers-reduced-motion: reduce) {
-      .petal, .bob, .music.on, .bouquet-frame img { animation: none !important; }
+      .petal, .bob, .record, .bouquet-frame img { animation: none !important; }
+      .flip-inner { transition: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
@@ -343,6 +390,21 @@ I hope you know how proud I am of you. Keep shining and chasing the things that 
 
     bouquetTitle: "Flowers for you",
     bouquetNote: "Since you said you like peonies and lilies, I figured I'd surprise you with these. Hope you like them! ❤️",
+
+    admireTitle: "Little things I admire",
+    admireNote: "Tap a card to flip it",
+    // One line per card. Add or remove lines to change how many cards show.
+    admire: [
+      "Write something you admire about her here.",
+      "How hard you worked for this, even on the tired days.",
+      "The way you make everyone around you feel welcome.",
+      "Another little thing you love about her.",
+      "And another one.",
+      "One more, for good luck."
+    ],
+
+    songTitle: "Someday",
+    songNote: "the song that reminds me of you",
 
     galleryTitle: "Moments with You",
     gallerySubtitle: "Every photo, a moment I'm grateful for."
@@ -403,6 +465,15 @@ I hope you know how proud I am of you. Keep shining and chasing the things that 
     </div>
   </section>
 
+  <!-- LITTLE THINGS I ADMIRE (cards come from the "admire" list above) -->
+  <section class="admire">
+    <div class="reveal">
+      <h2 class="script" data-field="admireTitle" data-edit></h2>
+      <p class="note" data-field="admireNote" data-edit></p>
+      <div class="flip-grid" id="flip-grid"></div>
+    </div>
+  </section>
+
   <!-- MEMORIES GALLERY (photo upload) -->
   <section id="memories">
     <div class="gallery-head reveal">
@@ -432,7 +503,15 @@ I hope you know how proud I am of you. Keep shining and chasing the things that 
   <p class="lb-count" id="lb-count"></p>
 </div>
 
-<button class="music" id="music-btn" aria-label="Play music" title="Play our song">♪</button>
+<button class="player" id="music-btn" aria-label="Play or pause our song">
+  <span class="record" aria-hidden="true"></span>
+  <span class="player-text">
+    <span class="player-title" data-field="songTitle"></span>
+    <span class="player-sub" data-field="songNote"></span>
+    <span class="player-bar"><i id="player-progress"></i></span>
+  </span>
+  <span class="player-icon" id="player-icon" aria-hidden="true">▶</span>
+</button>
 
 <script>
 /* ── Fill the page with the message ─────────────────────────────── */
@@ -458,7 +537,25 @@ I hope you know how proud I am of you. Keep shining and chasing the things that 
       if (L[el.dataset.field] !== undefined) setField(el, L[el.dataset.field]);
     });
     document.title = (L.heroTitle || 'For You') + ' ♡';
+    renderAdmire();
   };
+  function renderAdmire() {
+    const grid = document.getElementById('flip-grid');
+    if (!grid) return;
+    const editing = document.body.classList.contains('editing');
+    grid.innerHTML = '';
+    (L.admire || []).forEach(text => {
+      const card = document.createElement(editing ? 'div' : 'button');
+      card.className = 'flip';
+      if (!editing) card.setAttribute('aria-label', 'Flip card');
+      card.innerHTML = '<div class="flip-inner"><div class="flip-face flip-front"><div><span>♡</span><small>Tap me</small></div></div><div class="flip-face flip-back"></div></div>';
+      const back = card.querySelector('.flip-back');
+      back.textContent = text;
+      if (editing) { back.contentEditable = 'true'; back.dataset.admire = ''; }
+      else card.addEventListener('click', () => card.classList.toggle('flipped'));
+      grid.appendChild(card);
+    });
+  }
   window.readLetterFromPage = function () {
     const out = {};
     document.querySelectorAll('[data-field][data-edit]').forEach(el => {
@@ -467,13 +564,13 @@ I hope you know how proud I am of you. Keep shining and chasing the things that 
         ? Array.from(el.querySelectorAll('p')).map(p => p.innerText.trim()).filter(Boolean).join('\n\n') || el.innerText.trim()
         : el.innerText.trim();
     });
+    out.admire = Array.from(document.querySelectorAll('[data-admire]')).map(el => el.innerText.trim()).filter(Boolean);
     return out;
   };
-  renderLetter();
-
   /* Edit mode: add ?edit to the address */
-  if (new URLSearchParams(location.search).has('edit')) {
-    document.body.classList.add('editing');
+  if (new URLSearchParams(location.search).has('edit')) document.body.classList.add('editing');
+  renderLetter();
+  if (document.body.classList.contains('editing')) {
     document.querySelectorAll('[data-edit]').forEach(el => el.contentEditable = 'true');
     document.getElementById('edit-save').onclick = async () => {
       const data = readLetterFromPage();
@@ -532,7 +629,12 @@ I hope you know how proud I am of you. Keep shining and chasing the things that 
   const audio = new Audio('song.mp3');
   audio.loop = true; audio.volume = 0.6; audio.preload = 'auto';
   let userPaused = false;
-  function showPlaying(on) { btn.classList.toggle('on', on); btn.textContent = on ? '♥' : '♪'; }
+  const icon = document.getElementById('player-icon');
+  const progress = document.getElementById('player-progress');
+  function showPlaying(on) { btn.classList.toggle('on', on); icon.textContent = on ? '❚❚' : '▶'; }
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration) progress.style.width = (audio.currentTime / audio.duration * 100) + '%';
+  });
   audio.addEventListener('play', () => showPlaying(true));
   audio.addEventListener('pause', () => showPlaying(false));
   window.playSong = function () {
