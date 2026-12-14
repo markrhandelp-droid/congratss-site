@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sealed">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -106,6 +106,15 @@
       box-shadow: 0 3px 8px rgba(0,0,0,0.25);
     }
     .envelope-btn:hover .envelope { transform: translateY(-4px) rotate(-2deg); }
+    .envelope::after { transform-origin: top; transition: transform 0.6s ease; z-index: 1; }
+    .envelope-btn.opened .envelope::after { transform: rotateX(180deg); }
+    .envelope-btn.opened .seal { opacity: 0; transition: opacity 0.3s; }
+    .envelope-btn.opened .envelope { animation: none; }
+
+    /* Sealed: only the opening screen shows until the envelope is opened */
+    html.sealed, html.sealed body { overflow: hidden; height: 100%; overscroll-behavior: none; }
+    html.sealed main > section:not(.hero), html.sealed footer { display: none; }
+    html.sealed .hero { height: 100vh; height: 100svh; min-height: 0; }
     .envelope-btn span.label { font-size: 0.85rem; letter-spacing: 0.28em; text-transform: uppercase; }
     .bob { animation: bob 2.6s ease-in-out infinite; }
     @keyframes bob { 50% { transform: translateY(-6px); } }
@@ -114,8 +123,8 @@
     .letter-wrap { max-width: 720px; margin: 0 auto; }
     .letter {
       position: relative;
+      --line: 2.3rem;
       background: #fffdf9;
-      background-image: repeating-linear-gradient(to bottom, transparent 0 37px, rgba(201,112,125,0.10) 37px 38px);
       border-radius: 4px;
       padding: clamp(36px, 7vw, 72px) clamp(26px, 7vw, 72px);
       box-shadow: var(--shadow);
@@ -125,10 +134,16 @@
       width: 1px; background: rgba(201,112,125,0.25);
     }
     .letter .greeting { font-size: clamp(2.2rem, 7vw, 3rem); color: var(--wine); margin-bottom: 18px; }
+    /* Ruled lines follow the text, so they stay aligned however long the letter gets */
+    .letter .body {
+      background-image: repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), rgba(201,112,125,0.16) calc(var(--line) - 1px) var(--line));
+      overflow-wrap: anywhere;
+    }
     .letter .body p {
-      font-size: clamp(1.15rem, 3.4vw, 1.35rem); line-height: 1.75; margin-bottom: 1.1em;
+      font-size: clamp(1.15rem, 3.4vw, 1.35rem); line-height: var(--line); margin: 0 0 var(--line);
       white-space: pre-line;
     }
+    .letter .body p:last-child { margin-bottom: 0; }
     .letter .closing { margin-top: 30px; text-align: right; font-style: italic; font-size: 1.2rem; color: var(--ink-soft); }
     .letter .signature { text-align: right; font-size: clamp(2.2rem, 7vw, 3rem); color: var(--wine); line-height: 1.1; }
 
@@ -250,9 +265,10 @@
     @media (max-width: 600px) {
       section { padding: 64px 16px; }
       .hero { padding-top: calc(40px + env(safe-area-inset-top, 0px)); }
-      .letter { padding: 34px 22px 34px 30px; background-image: repeating-linear-gradient(to bottom, transparent 0 33px, rgba(201,112,125,0.10) 33px 34px); }
+      .letter { --line: 1.95rem; padding: 34px 20px 34px 30px; }
       .letter::before { left: 14px; }
-      .letter .body p { font-size: 1.12rem; line-height: 1.65; }
+      .letter .body p { font-size: 1.1rem; }
+      .letter .greeting { font-size: 2.1rem; margin-bottom: 12px; }
       .congrats-card { padding: 40px 20px; }
       .bouquet-frame { max-width: 320px; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
@@ -305,12 +321,12 @@ And always remember how proud I am of you.`,
 
     congratsTitle: "Congratulations, Andrea!",
     congratsMessage:
-`Write your congratulations here. You worked so hard for this, and I'm so proud of everything you've achieved.
+`You deserve every single bit of this and so much more. I'm genuinely proud of you.
 
-Here's to you, and to every dream still ahead of you.`,
+I hope you know how proud I am of you. Keep shining and chasing the things that make you happy`,
 
     bouquetTitle: "Flowers for you",
-    bouquetNote: "This is the bouquet I'll be giving you. Pink lilies, a soft peony and baby's breath, picked with you in mind.",
+    bouquetNote: "Since you said you like peonies and lilies, I figured I'd surprise you with these. Hope you like them! ❤️",
 
     galleryTitle: "Moments with You",
     gallerySubtitle: "Every photo, a moment I'm grateful for."
@@ -332,7 +348,7 @@ Here's to you, and to every dream still ahead of you.`,
     <p class="eyebrow">A letter for <span data-field="herName">Andrea</span></p>
     <h1 class="script" data-field="heroTitle" data-edit></h1>
     <p class="sub" data-field="heroSubtitle" data-edit></p>
-    <button class="envelope-btn" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})" aria-label="Open the letter">
+    <button class="envelope-btn" id="open-letter" aria-label="Open the letter">
       <div class="envelope bob"><div class="seal">♥</div></div>
       <span class="label">Open me</span>
     </button>
@@ -456,6 +472,19 @@ Here's to you, and to every dream still ahead of you.`,
       location.href = location.pathname;
     };
   }
+
+  /* Envelope: the page stays on the opening screen until it's opened */
+  const openBtn = document.getElementById('open-letter');
+  function unseal() { document.documentElement.classList.remove('sealed'); }
+  if (document.body.classList.contains('editing')) unseal();
+  openBtn.addEventListener('click', () => {
+    const wasSealed = document.documentElement.classList.contains('sealed');
+    openBtn.classList.add('opened');
+    setTimeout(() => {
+      unseal();
+      requestAnimationFrame(() => document.getElementById('letter').scrollIntoView({ behavior: 'smooth' }));
+    }, wasSealed ? 650 : 0);
+  });
 
   /* Scroll reveal */
   const io = new IntersectionObserver(entries => {
