@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf5ec" />
   <title>For You, Andrea ♡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -247,6 +248,27 @@
     body.editing [data-edit] { outline: 1px dashed var(--rose); outline-offset: 4px; border-radius: 2px; cursor: text; }
     .edit-bar button { font: inherit; padding: 6px 16px; border-radius: 999px; border: 1px solid #fff4f2; background: #fff4f2; color: var(--wine); cursor: pointer; }
     .edit-bar button.secondary { background: transparent; color: #fff4f2; }
+
+    /* ── PHONES ── */
+    @media (max-width: 600px) {
+      section { padding: 64px 16px; }
+      .hero { padding-top: calc(40px + env(safe-area-inset-top, 0px)); }
+      .letter { padding: 34px 22px 34px 30px; background-image: repeating-linear-gradient(to bottom, transparent 0 33px, rgba(201,112,125,0.10) 33px 34px); }
+      .letter::before { left: 14px; }
+      .letter .body p { font-size: 1.12rem; line-height: 1.65; }
+      .congrats-card { padding: 40px 20px; }
+      .bouquet-frame { padding: 12px; border-radius: 16px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
+      .polaroid { padding: 7px 7px 30px; }
+      .polaroid .cap { font-size: 1.05rem; bottom: 6px; left: 7px; right: 7px; }
+      .polaroid .del { top: 11px; right: 11px; width: 24px; height: 24px; font-size: 12px; }
+      .btn { padding: 14px 28px; }
+      .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; }
+      .lightbox img { max-height: 74vh; border-width: 6px; }
+      footer { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+      .edit-bar { font-size: 0.85rem; padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+    }
+    button, .polaroid { -webkit-tap-highlight-color: transparent; }
 
     @media (prefers-reduced-motion: reduce) {
       .petal, .bob, .music.on, .bouquet-frame img { animation: none !important; }
