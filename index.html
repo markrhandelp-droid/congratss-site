@@ -647,9 +647,21 @@ I hope you know how proud I am of you. Keep shining and chasing the things that 
     else { userPaused = true; audio.pause(); }
   };
   if (!document.body.classList.contains('editing')) {
+    // Try right away; most phones block sound until the first tap, so keep
+    // retrying on every tap/key until the song is actually playing.
+    const kickEvents = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+    const stopKicking = () => kickEvents.forEach(t => removeEventListener(t, kick, true));
+    function kick(e) {
+      if (!audio.paused || userPaused) { stopKicking(); return; }
+      // A tap on the record player is handled by the player itself.
+      if (e && e.target && e.target.closest && e.target.closest('#music-btn')) return;
+      playSong();
+    }
+    audio.addEventListener('play', stopKicking);
+    kickEvents.forEach(t => addEventListener(t, kick, true));
     playSong();
-    const kick = () => { playSong(); ['pointerdown', 'touchstart', 'keydown'].forEach(t => removeEventListener(t, kick, true)); };
-    ['pointerdown', 'touchstart', 'keydown'].forEach(t => addEventListener(t, kick, true));
+    addEventListener('pageshow', () => playSong());
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) playSong(); });
   }
 })();
 </script>
