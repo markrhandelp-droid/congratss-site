@@ -1,10 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" class="sealed">
+<html lang="en" class="sealed locked">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#fbf5ec" />
   <title>For You, Watsons ♡</title>
+  <script>
+    /* Password screen: the word is stored only as a fingerprint (SHA-256), never as plain text. */
+    window.GATE_HASH = '26d45d2e99012fb38c6f3cb585a9c3fe59e89bded27c5a9ff97b67d13ec44025';
+    try {
+      if (new URLSearchParams(location.search).has('edit') || localStorage.getItem('gateOk') === window.GATE_HASH)
+        document.documentElement.classList.remove('locked');
+    } catch (_) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" />
@@ -133,6 +141,36 @@
     html.sealed, html.sealed body { overflow: hidden; height: 100%; overscroll-behavior: none; }
     html.sealed main > section:not(.hero), html.sealed footer { display: none; }
     html.sealed .hero { height: 100vh; height: 100svh; min-height: 0; }
+    /* Password screen */
+    .gate { display: none; }
+    html.locked .gate {
+      display: flex; position: fixed; inset: 0; z-index: 50;
+      align-items: center; justify-content: center; padding: 24px;
+    }
+    html.locked main, html.locked .player, html.locked footer { visibility: hidden; }
+    .gate-card {
+      width: 100%%; max-width: 380px; text-align: center; background: rgba(255,255,255,0.75);
+      border: 1px solid #ecd9cf; border-radius: 28px; padding: 40px 28px 34px;
+      box-shadow: var(--shadow); backdrop-filter: blur(6px);
+    }
+    .gate-card .lock { font-size: 2rem; color: var(--wine); }
+    .gate-card h2 { font-size: 3.2rem; color: var(--wine); line-height: 1.15; margin: 6px 0 8px; text-wrap: balance; }
+    .gate-card p { font-style: italic; color: var(--ink-soft); font-size: 1.2rem; line-height: 1.4; margin-bottom: 22px; text-wrap: balance; }
+    .gate-card input {
+      width: 100%%; font: inherit; font-size: 1.25rem; text-align: center; letter-spacing: 0.08em;
+      color: var(--ink); background: #fffaf5; border: 1px solid #e6d0c4; border-radius: 999px; padding: 12px 18px;
+    }
+    .gate-card input:focus { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .gate-card button {
+      margin-top: 14px; width: 100%%; font: inherit; font-size: 1.15rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #fff; background: var(--wine); border: 0; border-radius: 999px; padding: 12px 18px; cursor: pointer;
+    }
+    .gate-err { min-height: 1.4em; margin-top: 12px; color: var(--wine); font-size: 1rem; }
+    .gate-card.shake { animation: shake 0.4s; }
+    @keyframes shake { 20%%,60%% { transform: translateX(-8px); } 40%%,80%% { transform: translateX(8px); } }
+    html.unlocking .gate { animation: gateOut 0.6s forwards; }
+    @keyframes gateOut { to { opacity: 0; transform: scale(1.03); } }
+
     .envelope-btn span.label { font-size: 0.85rem; letter-spacing: 0.28em; text-transform: uppercase; }
     .bob { animation: bob 2.6s ease-in-out infinite; }
     @keyframes bob { 50% { transform: translateY(-6px); } }
@@ -376,6 +414,46 @@
 </div>
 
 <div id="petals" aria-hidden="true"></div>
+
+<!-- Password screen -->
+<div class="gate" id="gate">
+  <form class="gate-card" id="gate-form" autocomplete="off">
+    <div class="lock">♡</div>
+    <h2 class="script">Congratulations</h2>
+    <p>To open, unlock: What is the place we saw each other?</p>
+    <input id="gate-input" type="password" aria-label="Secret word" placeholder="secret word" autocapitalize="off" autocorrect="off" spellcheck="false" />
+    <button type="submit">Unlock</button>
+    <div class="gate-err" id="gate-err" aria-live="polite"></div>
+  </form>
+</div>
+<script>
+(function () {
+  const form = document.getElementById('gate-form');
+  if (!form) return;
+  const input = document.getElementById('gate-input');
+  const err = document.getElementById('gate-err');
+  async function sha256(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const h = await sha256(input.value.trim().toLowerCase());
+    if (h === window.GATE_HASH) {
+      try { localStorage.setItem('gateOk', h); } catch (_) {}
+      input.blur();
+      document.documentElement.classList.add('unlocking');
+      if (window.playSong) window.playSong();
+      setTimeout(() => document.documentElement.classList.remove('locked', 'unlocking'), 600);
+    } else {
+      err.textContent = "Hmm, that's not it. Try again ♡";
+      form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+      input.select();
+    }
+  });
+  if (document.documentElement.classList.contains('locked')) setTimeout(() => input.focus(), 300);
+})();
+</script>
 
 <main>
   <!-- HERO -->
