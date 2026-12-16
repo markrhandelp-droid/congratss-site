@@ -154,7 +154,7 @@
       box-shadow: var(--shadow); backdrop-filter: blur(6px);
     }
     .gate-card .lock { font-size: 2rem; color: var(--wine); }
-    .gate-card h2 { font-size: 3.2rem; color: var(--wine); line-height: 1.1; margin: 6px 0 6px; }
+    .gate-card h2 { font-size: 2.6rem; color: var(--wine); line-height: 1.15; margin: 6px 0 24px; text-wrap: balance; }
     .gate-card p { font-style: italic; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 22px; }
     .gate-card input {
       width: 100%%; font: inherit; font-size: 1.25rem; text-align: center; letter-spacing: 0.08em;
@@ -419,8 +419,7 @@
 <div class="gate" id="gate">
   <form class="gate-card" id="gate-form" autocomplete="off">
     <div class="lock">♡</div>
-    <h2 class="script">Just for you</h2>
-    <p>Type the secret word to open</p>
+    <h2 class="script">You are the only one who can open this</h2>
     <input id="gate-input" type="password" aria-label="Secret word" placeholder="secret word" autocapitalize="off" autocorrect="off" spellcheck="false" />
     <button type="submit">Unlock</button>
     <div class="gate-err" id="gate-err" aria-live="polite"></div>
