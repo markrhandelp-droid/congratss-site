@@ -443,7 +443,6 @@
       try { localStorage.setItem('gateOk', h); } catch (_) {}
       input.blur();
       document.documentElement.classList.add('unlocking');
-      if (window.playSong) window.playSong();
       setTimeout(() => document.documentElement.classList.remove('locked', 'unlocking'), 600);
     } else {
       err.textContent = "Hmm, that's not it. Try again ♡";
@@ -681,23 +680,9 @@
     if (audio.paused) { userPaused = false; audio.play().catch(() => {}); }
     else { userPaused = true; audio.pause(); }
   };
-  if (!document.body.classList.contains('editing')) {
-    // Try right away; most phones block sound until the first tap, so keep
-    // retrying on every tap/key until the song is actually playing.
-    const kickEvents = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
-    const stopKicking = () => kickEvents.forEach(t => removeEventListener(t, kick, true));
-    function kick(e) {
-      if (!audio.paused || userPaused) { stopKicking(); return; }
-      // A tap on the record player is handled by the player itself.
-      if (e && e.target && e.target.closest && e.target.closest('#music-btn')) return;
-      playSong();
-    }
-    audio.addEventListener('play', stopKicking);
-    kickEvents.forEach(t => addEventListener(t, kick, true));
-    playSong();
-    addEventListener('pageshow', () => playSong());
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) playSong(); });
-  }
+  // The song starts when the envelope is opened.
+  const envelope = document.getElementById('open-letter');
+  if (envelope) envelope.addEventListener('click', () => playSong());
 })();
 </script>
 
